@@ -40,7 +40,6 @@ sys.path.insert(0, str(ROOT))
 from scripts.predict import build_models_from_ckpts
 from src.data.validate_dataset import validate_dataset
 from src.models.extractors import FeatureExtractorPipeline, VisualFeatureBundle
-from src.models.realtime_hybrid import RealPhotoHybridEngine
 from src.services.experiment_service import ExperimentRegistry
 from src.services.system_service import get_system_status
 from src.utils.visualization import plot_cross_attention_overlay, plot_fusion_gate_weights
@@ -83,7 +82,7 @@ if os.environ.get("RENDER"):
         pass
 
 _STATE: Dict[str, Any] = {"loaded": False, "processed_count": 0}
-_REAL_ENGINE: RealPhotoHybridEngine | None = None
+_REAL_ENGINE: Any = None
 _REGISTRY = ExperimentRegistry(EXPERIMENTS_PATH, report_path=REPORT_PATH)
 
 
@@ -148,9 +147,11 @@ def get_runtime() -> Dict[str, Any]:
     return _STATE
 
 
-def get_real_engine() -> RealPhotoHybridEngine:
+def get_real_engine():
     global _REAL_ENGINE
     if _REAL_ENGINE is None:
+        from src.models.realtime_hybrid import RealPhotoHybridEngine
+
         _REAL_ENGINE = RealPhotoHybridEngine(
             dinov2_model_name="facebook/dinov2-small",
             blip_model_name="Salesforce/blip-image-captioning-base",
@@ -231,16 +232,25 @@ def _run_ablation_bundle(
     alpha_glb = float(h_info.get("mean_alpha_global", 0.5))
     valid_n = int(bundle.region_mask.sum())
 
+    region_alphas: List[float] = []
     if "cross_attn_weights" in h_info:
-        attn_np = h_info["cross_attn_weights"][0, : max(1, valid_n)].cpu().numpy()
-        ap = UPLOAD_DIR / f"{run_id}_attn.png"
-        plot_cross_attention_overlay(image, attn_np, ap)
-        attn_b64 = _img_to_b64(ap)
+        try:
+            attn_np = h_info["cross_attn_weights"][0, : max(1, valid_n)].cpu().numpy()
+            ap = UPLOAD_DIR / f"{run_id}_attn.png"
+            plot_cross_attention_overlay(image, attn_np, ap)
+            attn_b64 = _img_to_b64(ap)
+        except Exception as exc:
+            logger.warning("Attention overlay skipped: %s", exc)
     if "alpha_per_region" in h_info:
-        alphas = h_info["alpha_per_region"][0, : max(1, valid_n)].cpu().tolist()
-        gp = UPLOAD_DIR / f"{run_id}_gate.png"
-        plot_fusion_gate_weights(alpha_obj, alpha_glb, gp, region_alphas=alphas)
-        gate_b64 = _img_to_b64(gp)
+        region_alphas = [round(float(a), 4) for a in h_info["alpha_per_region"][0, : max(1, valid_n)].cpu().tolist()]
+        if not os.environ.get("RENDER"):
+            try:
+                gp = UPLOAD_DIR / f"{run_id}_gate.png"
+                plot_fusion_gate_weights(alpha_obj, alpha_glb, gp, region_alphas=region_alphas)
+                gate_b64 = _img_to_b64(gp)
+            except Exception as exc:
+                logger.warning("Gate plot skipped: %s", exc)
+    gc.collect()
 
     return {
         "baseline_caption": tok.decode(b_seq[0].tolist()),
@@ -250,6 +260,7 @@ def _run_ablation_bundle(
         "latency_sec": round(base_ms + hyb_ms, 3),
         "alpha_obj_pct": round(alpha_obj * 100.0, 1),
         "alpha_global_pct": round(alpha_glb * 100.0, 1),
+        "alpha_per_region": region_alphas,
         "tags": tags,
         "extractor": bundle.extractor_info,
         "detector_note": (

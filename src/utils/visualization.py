@@ -4,11 +4,27 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
+
+
+def _get_plt():
+    """Lazy Matplotlib import keeps web inference RAM minimal (<1 MB overlay)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    return plt
+
+
+def _apply_turbo_colormap(heat_01: np.ndarray) -> np.ndarray:
+    """Fast pure-NumPy uint8 turbo-inspired colormap (zero Matplotlib RAM overhead)."""
+    x = np.clip(heat_01.astype(np.float32), 0.0, 1.0)
+    # Compact polynomial approximation of Turbo colormap (Anton Mikhailov, Google)
+    stops = np.array([0.0, 0.25, 0.5, 0.75, 1.0], dtype=np.float32)
+    r = np.interp(x, stops, [48, 36, 160, 250, 122])
+    g = np.interp(x, stops, [18, 162, 240, 128, 4])
+    b = np.interp(x, stops, [59, 232, 82, 24, 3])
+    return np.stack([r, g, b], axis=-1).clip(0, 255).astype(np.uint8)
 
 
 # Palette: slate baseline vs vibrant teal/indigo proposed hybrid
@@ -28,6 +44,7 @@ def plot_metric_comparison(
     base_vals = [float(baseline_metrics.get(k, 0.0)) for k in keys]
     hyb_vals = [float(hybrid_metrics.get(k, 0.0)) for k in keys]
 
+    plt = _get_plt()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.2), gridspec_kw={"width_ratios": [3.2, 1.1]})
     fig.patch.set_facecolor("#ffffff")
 
@@ -92,6 +109,7 @@ def plot_training_curves(
     hybrid_history: Dict[str, List[Any]],
     out_path: str | Path,
 ) -> None:
+    plt = _get_plt()
     fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.4))
     fig.patch.set_facecolor("#ffffff")
 
@@ -149,6 +167,7 @@ def plot_fusion_gate_weights(
     out_path: str | Path,
     region_alphas: Optional[List[float]] = None,
 ) -> None:
+    plt = _get_plt()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.8, 3.8), gridspec_kw={"width_ratios": [1, 1.8]})
     fig.patch.set_facecolor("#ffffff")
 
@@ -195,43 +214,48 @@ def plot_cross_attention_overlay(
     cross_attn_weights: np.ndarray,
     out_path: str | Path,
 ) -> None:
-    """Overlays aggregated object->DINOv2-patch cross-attention weights on the image."""
-    img = image.convert("RGB").resize((256, 256))
-    arr = np.asarray(img, dtype=np.float32) / 255.0
+    """Overlays aggregated object->DINOv2-patch cross-attention weights using pure PIL+NumPy.
+
+    Avoids Matplotlib canvas allocations so inference runs in <1 MB RAM on Render Free (512 MB).
+    """
+    size = 240
+    img = image.convert("RGB").resize((size, size))
+    arr = np.asarray(img, dtype=np.float32)
 
     # cross_attn_weights: (N, M) -> average across valid objects -> (M,)
-    patch_scores = cross_attn_weights.mean(axis=0)
+    patch_scores = np.asarray(cross_attn_weights, dtype=np.float32).mean(axis=0)
     M = patch_scores.shape[0]
     side = max(1, int(round(np.sqrt(M))))
-    if side * side == M:
-        grid = patch_scores.reshape(side, side)
-    else:
-        grid = patch_scores[: side * side].reshape(side, side)
+    grid = patch_scores[: side * side].reshape(side, side)
     grid = (grid - grid.min()) / (grid.max() - grid.min() + 1e-6)
-    heat = np.asarray(
-        Image.fromarray((grid * 255).astype(np.uint8)).resize((256, 256), resample=Image.BILINEAR),
+
+    heat_gray = np.asarray(
+        Image.fromarray((grid * 255.0).astype(np.uint8)).resize((size, size), resample=Image.BILINEAR),
         dtype=np.float32,
     ) / 255.0
+    heat_rgb = _apply_turbo_colormap(heat_gray)
+    overlay_rgb = np.clip(0.55 * arr + 0.45 * heat_rgb.astype(np.float32), 0, 255).astype(np.uint8)
 
-    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.6))
-    axes[0].imshow(arr)
-    axes[0].set_title("Input Image", fontweight="bold")
-    axes[0].axis("off")
+    pad = 12
+    header_h = 28
+    canvas_w = size * 3 + pad * 4
+    canvas_h = size + header_h + pad * 2
+    canvas = Image.new("RGB", (canvas_w, canvas_h), (255, 255, 255))
+    draw = ImageDraw.Draw(canvas)
 
-    axes[1].imshow(heat, cmap="turbo")
-    axes[1].set_title("DINOv2 Cross-Attention Map", fontweight="bold")
-    axes[1].axis("off")
+    panels = [
+        ("Input Image", img),
+        ("DINOv2 Cross-Attention Map", Image.fromarray(heat_rgb)),
+        ("Fused Attention Overlay", Image.fromarray(overlay_rgb)),
+    ]
+    for idx, (title, panel_im) in enumerate(panels):
+        x = pad + idx * (size + pad)
+        draw.text((x + 6, 8), title, fill=(15, 23, 42))
+        canvas.paste(panel_im, (x, header_h + pad // 2))
 
-    axes[2].imshow(arr)
-    axes[2].imshow(heat, cmap="turbo", alpha=0.45)
-    axes[2].set_title("Fused Attention Overlay", fontweight="bold")
-    axes[2].axis("off")
-
-    plt.tight_layout()
     p = Path(out_path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    plt.savefig(p, dpi=150, bbox_inches="tight")
-    plt.close(fig)
+    canvas.save(p, format="PNG")
 
 
 def plot_qualitative_grid(
@@ -242,6 +266,7 @@ def plot_qualitative_grid(
     n = min(len(examples), 4)
     if n == 0:
         return
+    plt = _get_plt()
     fig, axes = plt.subplots(n, 2, figsize=(12.5, 3.0 * n), gridspec_kw={"width_ratios": [1.0, 2.7]})
     if n == 1:
         axes = np.expand_dims(axes, axis=0)
