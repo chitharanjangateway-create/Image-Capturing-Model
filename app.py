@@ -18,9 +18,11 @@ Launch:
 from __future__ import annotations
 
 import base64
+import gc
 import io
 import json
 import logging
+import os
 import sys
 import time
 import uuid
@@ -73,9 +75,33 @@ app = Flask(
 )
 app.config["MAX_CONTENT_LENGTH"] = MAX_CONTENT_MB * 1024 * 1024
 
+# Keep memory footprint small on low-RAM cloud hosts (e.g., Render Free 512 MB)
+if os.environ.get("RENDER"):
+    try:
+        torch.set_num_threads(1)
+    except Exception:
+        pass
+
 _STATE: Dict[str, Any] = {"loaded": False, "processed_count": 0}
 _REAL_ENGINE: RealPhotoHybridEngine | None = None
 _REGISTRY = ExperimentRegistry(EXPERIMENTS_PATH, report_path=REPORT_PATH)
+
+
+def _real_mode_status() -> tuple[bool, str]:
+    """Determines whether Mode 3 (Faster R-CNN + DINOv2 + BLIP) can safely run here."""
+    if os.environ.get("RENDER") and os.environ.get("ENABLE_REAL_MODE") != "1":
+        return (
+            False,
+            "Mode 3 (Faster R-CNN + DINOv2 + BLIP) requires >=2–4 GB RAM and is disabled on Render Free Tier (512 MB) to prevent 502 OOM crashes. Use Mode 1 (Hybrid) or Mode 2 (Baseline), or upgrade Render instance and set ENABLE_REAL_MODE=1.",
+        )
+    try:
+        import transformers  # noqa: F401
+    except ImportError:
+        return (
+            False,
+            "Mode 3 requires the 'transformers' package (install requirements-gpu.txt) and >=2 GB RAM. Use Mode 1 (Hybrid) or Mode 2 (Baseline) on lightweight deployments.",
+        )
+    return True, "available"
 
 
 @app.after_request
@@ -270,7 +296,11 @@ def serve_sample_image(image_id: str):
 # ---------------- Research Telemetry & Registry APIs ----------------
 @app.route("/api/status")
 def api_status():
-    return jsonify(get_system_status(ROOT, processed_count=int(_STATE["processed_count"])))
+    data = get_system_status(ROOT, processed_count=int(_STATE["processed_count"]))
+    ok, reason = _real_mode_status()
+    data["real_mode_available"] = ok
+    data["real_mode_reason"] = reason
+    return jsonify(data)
 
 
 @app.route("/api/dataset-status")
@@ -381,10 +411,14 @@ def api_predict_upload():
 
     _STATE["processed_count"] += 1
     if mode == "real":
+        ok, reason = _real_mode_status()
+        if not ok:
+            return jsonify({"error": reason, "code": "real_mode_unavailable"}), 400
         eng = get_real_engine()
         run_id = uuid.uuid4().hex[:8]
         out = eng.analyze(image, UPLOAD_DIR, run_id=run_id, beam_size=beam)
         attn_b64 = _img_to_b64(Path(out.dinov2_attn_path)) if out.dinov2_attn_path else ""
+        gc.collect()
         return jsonify({
             "mode": "real",
             "baseline_caption": out.baseline_caption,
@@ -452,17 +486,22 @@ def api_compare():
     }
 
     if include_blip:
-        eng = get_real_engine()
-        run_id = uuid.uuid4().hex[:8]
-        out = eng.analyze(image, UPLOAD_DIR, run_id=run_id, beam_size=beam)
-        payload["blip_demo"] = {
-            "caption": out.hybrid_caption,
-            "baseline_blip_caption": out.baseline_caption,
-            "latency_sec": out.latency_sec,
-            "model": "Mode 3 Pretrained Demo (Faster R-CNN + DINOv2 + BLIP — NOT Hybrid Benchmark)",
-        }
-        payload["detected_objects"] = out.detected_objects
-        payload["dinov2_stats"] = out.dinov2_stats
+        ok, reason = _real_mode_status()
+        if not ok:
+            payload["blip_demo_note"] = reason
+        else:
+            eng = get_real_engine()
+            run_id = uuid.uuid4().hex[:8]
+            out = eng.analyze(image, UPLOAD_DIR, run_id=run_id, beam_size=beam)
+            payload["blip_demo"] = {
+                "caption": out.hybrid_caption,
+                "baseline_blip_caption": out.baseline_caption,
+                "latency_sec": out.latency_sec,
+                "model": "Mode 3 Pretrained Demo (Faster R-CNN + DINOv2 + BLIP — NOT Hybrid Benchmark)",
+            }
+            payload["detected_objects"] = out.detected_objects
+            payload["dinov2_stats"] = out.dinov2_stats
+            gc.collect()
 
     return jsonify(payload)
 

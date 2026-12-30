@@ -38,6 +38,15 @@ async function loadDashboard() {
     STATE.evaluation = evalData;
     renderOverview(status, evalData);
     renderSamples(samples.samples || []);
+    // Gracefully switch away from Mode 3 on low-RAM hosts (e.g. Render Free 512 MB)
+    if (status.real_mode_available === false) {
+      const modeSel = document.getElementById('capMode');
+      const realOpt = modeSel.querySelector('option[value="real"]');
+      if (realOpt) realOpt.textContent = 'Mode 3 — Pretrained Real-Photo Demo (Disabled: needs ≥2 GB RAM)';
+      modeSel.value = 'hybrid';
+      const cmpChk = document.getElementById('cmpIncludeBlip');
+      if (cmpChk) cmpChk.checked = false;
+    }
     if (evalData) {
       renderEvaluation(evalData);
       renderTraining(evalData, status);
@@ -381,11 +390,21 @@ document.getElementById('capGenerateBtn').addEventListener('click', async () => 
   fd.append('beam_size', document.getElementById('capBeam').value);
   try {
     const r = await fetch('/api/predict-upload', { method: 'POST', body: fd });
-    showCaptionResult(await r.json());
+    const rawText = await r.text();
+    let payload;
+    try {
+      payload = JSON.parse(rawText);
+    } catch (_) {
+      throw new Error(`Server returned HTTP ${r.status} (non-JSON response). On Render Free (512 MB RAM), switch to Mode 1 or Mode 2.`);
+    }
+    if (!r.ok && !payload.error) {
+      payload.error = `Request failed with HTTP ${r.status}`;
+    }
+    showCaptionResult(payload);
     // Refresh session processed counter silently
     fetch('/api/status').then(x => x.json()).then(s => renderOverview(s, STATE.evaluation));
   } catch (e) {
-    document.getElementById('capProgressMsg').textContent = `Error: ${e}`;
+    document.getElementById('capProgressMsg').textContent = `Error: ${e.message || e}`;
     document.getElementById('capGenerateBtn').disabled = false;
   }
 });
