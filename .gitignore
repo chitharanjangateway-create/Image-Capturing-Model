@@ -1,0 +1,26 @@
+# Python & virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Local caches & temporary uploads
+.matplotlib_cache/
+.hf_cache/
+outputs/web_uploads/
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Large external MS COCO downloads (too large for git)
+data/coco/
+outputs_coco*/
+*.zip
+*.tsv

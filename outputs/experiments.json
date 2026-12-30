@@ -1,0 +1,207 @@
+[
+  {
+    "experiment_id": "EXP-001",
+    "timestamp_utc": "2026-12-29T10:03:55.870863+00:00",
+    "model_version": "Hybrid VinVL\u2013DINOv2 (adaptive_film_se)",
+    "baseline_model": "VinVL Baseline (Object Features Only)",
+    "dataset_version": "sample_dataset",
+    "dataset_scope": "Controlled Offline Compositional Benchmark (NOT COCO 5k)",
+    "config": {
+      "seed": 42,
+      "ce_epochs": 26,
+      "scst_epochs": 4,
+      "beam_size": 4,
+      "device": "cpu",
+      "train_pairs": 288,
+      "val_images": 36,
+      "test_images": 36,
+      "baseline_params": 1445248,
+      "hybrid_params": 3853360
+    },
+    "checkpoints": {
+      "baseline": "outputs/checkpoints/vinvl_baseline.pt",
+      "hybrid": "outputs/checkpoints/hybrid_vinvl_dinov2.pt"
+    },
+    "metrics": {
+      "vinvl_baseline": {
+        "BLEU@1": 97.4,
+        "BLEU@2": 97.15,
+        "BLEU@3": 96.86,
+        "BLEU@4": 96.54,
+        "METEOR": 97.17,
+        "ROUGE-L": 97.25,
+        "CIDEr": 32.89,
+        "SPICE": 47.66,
+        "evaluator_backend": "builtin_python (exact BLEU/ROUGE-L/CIDEr-D; approx METEOR/SPICE)"
+      },
+      "hybrid_vinvl_dinov2": {
+        "BLEU@1": 100.0,
+        "BLEU@2": 100.0,
+        "BLEU@3": 100.0,
+        "BLEU@4": 100.0,
+        "METEOR": 99.97,
+        "ROUGE-L": 100.0,
+        "CIDEr": 34.65,
+        "SPICE": 48.62,
+        "evaluator_backend": "builtin_python (exact BLEU/ROUGE-L/CIDEr-D; approx METEOR/SPICE)",
+        "mean_alpha_obj": 0.5725,
+        "mean_alpha_global": 0.4275
+      },
+      "absolute_improvement": {
+        "BLEU@1": 2.6,
+        "BLEU@2": 2.85,
+        "BLEU@3": 3.14,
+        "BLEU@4": 3.46,
+        "METEOR": 2.8,
+        "ROUGE-L": 2.75,
+        "CIDEr": 1.76,
+        "SPICE": 0.96
+      },
+      "relative_improvement_pct": {
+        "BLEU@1": 2.67,
+        "BLEU@2": 2.93,
+        "BLEU@3": 3.24,
+        "BLEU@4": 3.58,
+        "METEOR": 2.88,
+        "ROUGE-L": 2.83,
+        "CIDEr": 5.35,
+        "SPICE": 2.01
+      }
+    },
+    "fusion_diagnostics": {
+      "mean_alpha_obj": 0.5725,
+      "mean_alpha_global": 0.4275,
+      "sample_region_alphas": [
+        0.5857,
+        0.589,
+        0.5885,
+        0.577,
+        0.5773,
+        0.5905
+      ]
+    },
+    "status": "completed"
+  },
+  {
+    "model_version": "Hybrid VinVL\u2013DINOv2 (adaptive_film_se)",
+    "baseline_model": "VinVL Baseline (Object Features Only)",
+    "dataset_version": "sample_dataset",
+    "dataset_scope": "D:/Image capturing accuracy/data/sample_dataset/annotations.json",
+    "config": {
+      "dataset": "D:/Image capturing accuracy/data/sample_dataset/annotations.json",
+      "device": "cpu",
+      "seed": 42,
+      "fusion_type": "adaptive_film_se",
+      "ce_epochs": 18,
+      "scst_epochs": 3,
+      "beam_size": 4,
+      "train_pairs": 288,
+      "val_images": 36,
+      "test_images": 36,
+      "baseline_params": 1445248,
+      "concat_params": 2003008,
+      "hybrid_params": 3853360,
+      "baseline_train_time_sec": 112.53,
+      "concat_train_time_sec": 90.84,
+      "hybrid_train_time_sec": 151.48
+    },
+    "checkpoints": {
+      "baseline": "D:/Image capturing accuracy/outputs/checkpoints/vinvl_baseline.pt",
+      "hybrid": "D:/Image capturing accuracy/outputs/checkpoints/hybrid_vinvl_dinov2.pt"
+    },
+    "metrics": {
+      "vinvl_baseline": {
+        "BLEU@1": 97.78,
+        "BLEU@2": 97.27,
+        "BLEU@3": 96.78,
+        "BLEU@4": 96.32,
+        "METEOR": 97.29,
+        "ROUGE-L": 97.4,
+        "CIDEr": 31.79,
+        "SPICE": 47.62,
+        "evaluator_backend": "builtin_python (exact BLEU/ROUGE-L/CIDEr-D; approx METEOR/SPICE)"
+      },
+      "existing_vinvl_dinov2_concat": {
+        "BLEU@1": 100.0,
+        "BLEU@2": 100.0,
+        "BLEU@3": 100.0,
+        "BLEU@4": 100.0,
+        "METEOR": 99.96,
+        "ROUGE-L": 100.0,
+        "CIDEr": 35.32,
+        "SPICE": 45.3,
+        "evaluator_backend": "builtin_python (exact BLEU/ROUGE-L/CIDEr-D; approx METEOR/SPICE)",
+        "mean_alpha_obj": 0.5,
+        "mean_alpha_global": 0.5
+      },
+      "hybrid_vinvl_dinov2": {
+        "BLEU@1": 100.0,
+        "BLEU@2": 100.0,
+        "BLEU@3": 100.0,
+        "BLEU@4": 100.0,
+        "METEOR": 99.96,
+        "ROUGE-L": 100.0,
+        "CIDEr": 34.58,
+        "SPICE": 48.45,
+        "evaluator_backend": "builtin_python (exact BLEU/ROUGE-L/CIDEr-D; approx METEOR/SPICE)",
+        "mean_alpha_obj": 0.5545,
+        "mean_alpha_global": 0.4455
+      },
+      "improvement_delta": {
+        "BLEU@1": 2.22,
+        "BLEU@2": 2.73,
+        "BLEU@3": 3.22,
+        "BLEU@4": 3.68,
+        "METEOR": 2.67,
+        "ROUGE-L": 2.6,
+        "CIDEr": 2.79,
+        "SPICE": 0.83
+      },
+      "relative_improvement_pct": {
+        "BLEU@1": 2.27,
+        "BLEU@2": 2.81,
+        "BLEU@3": 3.33,
+        "BLEU@4": 3.82,
+        "METEOR": 2.74,
+        "ROUGE-L": 2.67,
+        "CIDEr": 8.78,
+        "SPICE": 1.74
+      },
+      "improvement_vs_concat_delta": {
+        "BLEU@1": 0.0,
+        "BLEU@2": 0.0,
+        "BLEU@3": 0.0,
+        "BLEU@4": 0.0,
+        "METEOR": 0.0,
+        "ROUGE-L": 0.0,
+        "CIDEr": -0.74,
+        "SPICE": 3.15
+      },
+      "relative_vs_concat_pct": {
+        "BLEU@1": 0.0,
+        "BLEU@2": 0.0,
+        "BLEU@3": 0.0,
+        "BLEU@4": 0.0,
+        "METEOR": 0.0,
+        "ROUGE-L": 0.0,
+        "CIDEr": -2.1,
+        "SPICE": 6.95
+      }
+    },
+    "fusion_diagnostics": {
+      "mean_alpha_obj": 0.5545,
+      "mean_alpha_global": 0.4455,
+      "sample_region_alphas": [
+        0.5873,
+        0.5944,
+        0.5953,
+        0.5738,
+        0.5752,
+        0.5796
+      ]
+    },
+    "status": "completed",
+    "experiment_id": "EXP-002",
+    "timestamp_utc": "2026-12-29T12:05:26.298095+00:00"
+  }
+]

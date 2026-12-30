@@ -1,0 +1,11 @@
+# Core runtime dependencies (works on CPU or CUDA GPU)
+torch>=2.2.0
+torchvision>=0.17.0
+numpy>=1.26.0
+scipy>=1.11.0
+pillow>=10.0.0
+matplotlib>=3.8.0
+pyyaml>=6.0.1
+tqdm>=4.66.0
+flask>=3.0.0
+pytest>=8.0.0

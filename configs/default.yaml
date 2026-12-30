@@ -1,0 +1,66 @@
+# Shared fair-ablation configuration for VinVL Baseline vs. Hybrid VinVL-DINOv2
+seed: 42
+device: auto  # auto | cuda | cpu
+
+data:
+  mode: synthetic        # synthetic | coco_karpathy | raw_images
+  root_dir: data/sample_dataset
+  annotations_file: data/sample_dataset/annotations.json
+  features_dir: data/sample_dataset/features
+  max_regions: 36        # VinVL supports up to 50 regions (paper Section 3.3)
+  max_patches: 16        # Spatial patch tokens from DINOv2 grid (e.g. 4x4 pooled or 16x16=256 on GPU)
+  max_caption_len: 28
+  max_tags: 12
+  min_word_freq: 1
+  batch_size: 16
+  num_workers: 0
+
+features:
+  # VinVL region feature dimensionality (paper Section 2.3: P=2048, R=6)
+  region_dim: 2048
+  box_dim: 6
+  # DINOv2 feature dimensionality (small=384, base=768, large=1024, giant=1536)
+  dinov2_dim: 768
+  dinov2_model_name: facebook/dinov2-base
+  object_extractor: auto  # vinvl_tsv | faster_rcnn | offline_spatial
+
+model:
+  d_model: 192
+  nhead: 6
+  num_decoder_layers: 2
+  dim_feedforward: 512
+  dropout: 0.1
+  fusion_type: adaptive_film_se   # adaptive_film_se | gated | concat
+  cross_attn_layers: 2
+  bidirectional_cross_attn: true
+  use_semantic_tags: true
+  use_global_cls: true
+  use_patch_tokens: true
+  layer_scale_init: 0.2
+
+training:
+  # Stage 1: Cross-Entropy with Label Smoothing
+  ce_epochs: 26
+  ce_lr: 0.0008
+  weight_decay: 0.01
+  label_smoothing: 0.05
+  warmup_ratio: 0.1
+  grad_clip: 1.0
+  align_loss_weight: 0.15   # Auxiliary global-text contrastive alignment loss
+
+  # Stage 2: Self-Critical Sequence Training (CIDEr-D optimization)
+  enable_scst: true
+  scst_epochs: 4
+  scst_lr: 0.000015
+  scst_sample_k: 1
+
+  # Decoding
+  beam_size: 4
+  length_penalty: 0.8
+  repetition_penalty: 1.2
+  max_gen_len: 20
+
+output:
+  dir: outputs
+  save_checkpoints: true
+  save_plots: true

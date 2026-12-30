@@ -1,0 +1,69 @@
+# MS COCO 5,000-Image Fair Ablation Config (70% Train / 15% Val / 15% Test)
+# Splits: 3,500 train | 750 val | 750 test (zero image-ID overlap, seed=42)
+# Compare:
+#   1. VinVL Baseline (object-only)
+#   2. Existing VinVL + DINOv2 (simple concat, no cross-attention)
+#   3. Proposed Hybrid VinVL + DINOv2 (Adaptive Fusion FiLM+Gate+SE + Cross-Attention)
+seed: 42
+device: cuda
+
+data:
+  mode: coco_5k_70_15_15
+  root_dir: data/coco
+  annotations_file: data/coco/annotations_5k_70_15_15.json
+  features_dir: data/coco/dinov2_large_features
+  max_regions: 50
+  max_patches: 256
+  max_caption_len: 35
+  max_tags: 20
+  min_word_freq: 3
+  batch_size: 32
+  num_workers: 4
+
+features:
+  region_dim: 2048
+  box_dim: 6
+  dinov2_dim: 1024
+  dinov2_model_name: facebook/dinov2-large
+  use_multi_layer_dinov2: true
+  object_extractor: vinvl_tsv
+
+model:
+  d_model: 768
+  nhead: 12
+  num_decoder_layers: 6
+  dim_feedforward: 3072
+  dropout: 0.12
+  fusion_type: adaptive_film_se
+  cross_attn_layers: 3
+  bidirectional_cross_attn: true
+  use_semantic_tags: true
+  use_global_cls: true
+  use_patch_tokens: true
+  layer_scale_init: 0.1
+
+training:
+  ce_epochs: 25
+  ce_lr: 0.00005
+  weight_decay: 0.01
+  label_smoothing: 0.08
+  warmup_ratio: 0.08
+  grad_clip: 1.0
+  align_loss_weight: 0.15
+  early_stop_patience: 6
+  amp_bf16: true
+
+  enable_scst: true
+  scst_epochs: 10
+  scst_lr: 0.000008
+  scst_sample_k: 5
+
+  beam_size: 5
+  length_penalty: 0.75
+  repetition_penalty: 1.12
+  max_gen_len: 30
+
+output:
+  dir: outputs_coco_5k
+  save_checkpoints: true
+  save_plots: true

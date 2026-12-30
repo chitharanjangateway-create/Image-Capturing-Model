@@ -1,0 +1,2454 @@
+{
+  "dataset": "Multi-Scene Compositional Captioning Benchmark (Offline Pixel-Extracted)",
+  "description": "Controlled benchmark with 6 foreground objects across 6 distinct global scenes. Both models receive identical object-level features & object tags; ONLY the proposed Hybrid model also receives pixel-extracted DINOv2 global & patch features.",
+  "images": [
+    {
+      "image_id": "0000_person_sunny_beach",
+      "split": "train",
+      "scene": "sunny beach",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0000_person_sunny_beach.png",
+      "feature_file": "0000_person_sunny_beach.npz",
+      "captions": [
+        "a person walking on a sunny beach.",
+        "a young hiker is walking along the sandy ocean shore.",
+        "someone can be seen walking by the bright blue sea.",
+        "a view of a traveler walking on the warm coastal beach."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0001_person_sunny_beach",
+      "split": "train",
+      "scene": "sunny beach",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0001_person_sunny_beach.png",
+      "feature_file": "0001_person_sunny_beach.npz",
+      "captions": [
+        "a person walking on a sunny beach.",
+        "a young hiker is walking along the sandy ocean shore.",
+        "someone can be seen walking by the bright blue sea.",
+        "a view of a traveler walking on the warm coastal beach."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0002_person_sunny_beach",
+      "split": "val",
+      "scene": "sunny beach",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0002_person_sunny_beach.png",
+      "feature_file": "0002_person_sunny_beach.npz",
+      "captions": [
+        "a person walking on a sunny beach.",
+        "a young hiker is walking along the sandy ocean shore.",
+        "someone can be seen walking by the bright blue sea.",
+        "a view of a traveler walking on the warm coastal beach."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0003_person_sunny_beach",
+      "split": "test",
+      "scene": "sunny beach",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0003_person_sunny_beach.png",
+      "feature_file": "0003_person_sunny_beach.npz",
+      "captions": [
+        "a person walking on a sunny beach.",
+        "a young hiker is walking along the sandy ocean shore.",
+        "someone can be seen walking by the bright blue sea.",
+        "a view of a traveler walking on the warm coastal beach."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0004_dog_sunny_beach",
+      "split": "train",
+      "scene": "sunny beach",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0004_dog_sunny_beach.png",
+      "feature_file": "0004_dog_sunny_beach.npz",
+      "captions": [
+        "a brown dog running on a sunny beach.",
+        "a playful dog is running along the sandy ocean shore.",
+        "a happy dog can be seen running by the bright blue sea.",
+        "a view of a dog running on the warm coastal beach."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0005_dog_sunny_beach",
+      "split": "train",
+      "scene": "sunny beach",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0005_dog_sunny_beach.png",
+      "feature_file": "0005_dog_sunny_beach.npz",
+      "captions": [
+        "a brown dog running on a sunny beach.",
+        "a playful dog is running along the sandy ocean shore.",
+        "a happy dog can be seen running by the bright blue sea.",
+        "a view of a dog running on the warm coastal beach."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0006_dog_sunny_beach",
+      "split": "val",
+      "scene": "sunny beach",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0006_dog_sunny_beach.png",
+      "feature_file": "0006_dog_sunny_beach.npz",
+      "captions": [
+        "a brown dog running on a sunny beach.",
+        "a playful dog is running along the sandy ocean shore.",
+        "a happy dog can be seen running by the bright blue sea.",
+        "a view of a dog running on the warm coastal beach."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0007_dog_sunny_beach",
+      "split": "test",
+      "scene": "sunny beach",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0007_dog_sunny_beach.png",
+      "feature_file": "0007_dog_sunny_beach.npz",
+      "captions": [
+        "a brown dog running on a sunny beach.",
+        "a playful dog is running along the sandy ocean shore.",
+        "a happy dog can be seen running by the bright blue sea.",
+        "a view of a dog running on the warm coastal beach."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0008_car_sunny_beach",
+      "split": "train",
+      "scene": "sunny beach",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0008_car_sunny_beach.png",
+      "feature_file": "0008_car_sunny_beach.npz",
+      "captions": [
+        "a red car parked on a sunny beach.",
+        "a compact car is parked along the sandy ocean shore.",
+        "a bright red sedan can be seen parked by the bright blue sea.",
+        "a view of a car parked on the warm coastal beach."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0009_car_sunny_beach",
+      "split": "train",
+      "scene": "sunny beach",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0009_car_sunny_beach.png",
+      "feature_file": "0009_car_sunny_beach.npz",
+      "captions": [
+        "a red car parked on a sunny beach.",
+        "a compact car is parked along the sandy ocean shore.",
+        "a bright red sedan can be seen parked by the bright blue sea.",
+        "a view of a car parked on the warm coastal beach."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0010_car_sunny_beach",
+      "split": "val",
+      "scene": "sunny beach",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0010_car_sunny_beach.png",
+      "feature_file": "0010_car_sunny_beach.npz",
+      "captions": [
+        "a red car parked on a sunny beach.",
+        "a compact car is parked along the sandy ocean shore.",
+        "a bright red sedan can be seen parked by the bright blue sea.",
+        "a view of a car parked on the warm coastal beach."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0011_car_sunny_beach",
+      "split": "test",
+      "scene": "sunny beach",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0011_car_sunny_beach.png",
+      "feature_file": "0011_car_sunny_beach.npz",
+      "captions": [
+        "a red car parked on a sunny beach.",
+        "a compact car is parked along the sandy ocean shore.",
+        "a bright red sedan can be seen parked by the bright blue sea.",
+        "a view of a car parked on the warm coastal beach."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0012_boat_sunny_beach",
+      "split": "train",
+      "scene": "sunny beach",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0012_boat_sunny_beach.png",
+      "feature_file": "0012_boat_sunny_beach.npz",
+      "captions": [
+        "a white boat floating on a sunny beach.",
+        "a small sailboat is floating along the sandy ocean shore.",
+        "a wooden boat can be seen floating by the bright blue sea.",
+        "a view of a boat floating on the warm coastal beach."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0013_boat_sunny_beach",
+      "split": "train",
+      "scene": "sunny beach",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0013_boat_sunny_beach.png",
+      "feature_file": "0013_boat_sunny_beach.npz",
+      "captions": [
+        "a white boat floating on a sunny beach.",
+        "a small sailboat is floating along the sandy ocean shore.",
+        "a wooden boat can be seen floating by the bright blue sea.",
+        "a view of a boat floating on the warm coastal beach."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0014_boat_sunny_beach",
+      "split": "val",
+      "scene": "sunny beach",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0014_boat_sunny_beach.png",
+      "feature_file": "0014_boat_sunny_beach.npz",
+      "captions": [
+        "a white boat floating on a sunny beach.",
+        "a small sailboat is floating along the sandy ocean shore.",
+        "a wooden boat can be seen floating by the bright blue sea.",
+        "a view of a boat floating on the warm coastal beach."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0015_boat_sunny_beach",
+      "split": "test",
+      "scene": "sunny beach",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0015_boat_sunny_beach.png",
+      "feature_file": "0015_boat_sunny_beach.npz",
+      "captions": [
+        "a white boat floating on a sunny beach.",
+        "a small sailboat is floating along the sandy ocean shore.",
+        "a wooden boat can be seen floating by the bright blue sea.",
+        "a view of a boat floating on the warm coastal beach."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0016_airplane_sunny_beach",
+      "split": "train",
+      "scene": "sunny beach",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0016_airplane_sunny_beach.png",
+      "feature_file": "0016_airplane_sunny_beach.npz",
+      "captions": [
+        "a silver airplane flying on a sunny beach.",
+        "a passenger plane is flying along the sandy ocean shore.",
+        "a flying jet can be seen flying by the bright blue sea.",
+        "a view of an airplane flying on the warm coastal beach."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0017_airplane_sunny_beach",
+      "split": "train",
+      "scene": "sunny beach",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0017_airplane_sunny_beach.png",
+      "feature_file": "0017_airplane_sunny_beach.npz",
+      "captions": [
+        "a silver airplane flying on a sunny beach.",
+        "a passenger plane is flying along the sandy ocean shore.",
+        "a flying jet can be seen flying by the bright blue sea.",
+        "a view of an airplane flying on the warm coastal beach."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0018_airplane_sunny_beach",
+      "split": "val",
+      "scene": "sunny beach",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0018_airplane_sunny_beach.png",
+      "feature_file": "0018_airplane_sunny_beach.npz",
+      "captions": [
+        "a silver airplane flying on a sunny beach.",
+        "a passenger plane is flying along the sandy ocean shore.",
+        "a flying jet can be seen flying by the bright blue sea.",
+        "a view of an airplane flying on the warm coastal beach."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0019_airplane_sunny_beach",
+      "split": "test",
+      "scene": "sunny beach",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0019_airplane_sunny_beach.png",
+      "feature_file": "0019_airplane_sunny_beach.npz",
+      "captions": [
+        "a silver airplane flying on a sunny beach.",
+        "a passenger plane is flying along the sandy ocean shore.",
+        "a flying jet can be seen flying by the bright blue sea.",
+        "a view of an airplane flying on the warm coastal beach."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0020_bicycle_sunny_beach",
+      "split": "train",
+      "scene": "sunny beach",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0020_bicycle_sunny_beach.png",
+      "feature_file": "0020_bicycle_sunny_beach.npz",
+      "captions": [
+        "a yellow bicycle parked on a sunny beach.",
+        "a bright bike is parked along the sandy ocean shore.",
+        "a bicycle can be seen parked by the bright blue sea.",
+        "a view of a road bike parked on the warm coastal beach."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0021_bicycle_sunny_beach",
+      "split": "train",
+      "scene": "sunny beach",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0021_bicycle_sunny_beach.png",
+      "feature_file": "0021_bicycle_sunny_beach.npz",
+      "captions": [
+        "a yellow bicycle parked on a sunny beach.",
+        "a bright bike is parked along the sandy ocean shore.",
+        "a bicycle can be seen parked by the bright blue sea.",
+        "a view of a road bike parked on the warm coastal beach."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0022_bicycle_sunny_beach",
+      "split": "val",
+      "scene": "sunny beach",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0022_bicycle_sunny_beach.png",
+      "feature_file": "0022_bicycle_sunny_beach.npz",
+      "captions": [
+        "a yellow bicycle parked on a sunny beach.",
+        "a bright bike is parked along the sandy ocean shore.",
+        "a bicycle can be seen parked by the bright blue sea.",
+        "a view of a road bike parked on the warm coastal beach."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0023_bicycle_sunny_beach",
+      "split": "test",
+      "scene": "sunny beach",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0023_bicycle_sunny_beach.png",
+      "feature_file": "0023_bicycle_sunny_beach.npz",
+      "captions": [
+        "a yellow bicycle parked on a sunny beach.",
+        "a bright bike is parked along the sandy ocean shore.",
+        "a bicycle can be seen parked by the bright blue sea.",
+        "a view of a road bike parked on the warm coastal beach."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0024_person_snowy_mountain",
+      "split": "train",
+      "scene": "snowy mountain",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0024_person_snowy_mountain.png",
+      "feature_file": "0024_person_snowy_mountain.npz",
+      "captions": [
+        "a person hiking on a snowy mountain.",
+        "a young hiker is hiking in a winter mountain landscape.",
+        "someone can be seen hiking near snow covered peaks.",
+        "a view of a traveler hiking on the white snowy slope."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0025_person_snowy_mountain",
+      "split": "train",
+      "scene": "snowy mountain",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0025_person_snowy_mountain.png",
+      "feature_file": "0025_person_snowy_mountain.npz",
+      "captions": [
+        "a person hiking on a snowy mountain.",
+        "a young hiker is hiking in a winter mountain landscape.",
+        "someone can be seen hiking near snow covered peaks.",
+        "a view of a traveler hiking on the white snowy slope."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0026_person_snowy_mountain",
+      "split": "val",
+      "scene": "snowy mountain",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0026_person_snowy_mountain.png",
+      "feature_file": "0026_person_snowy_mountain.npz",
+      "captions": [
+        "a person hiking on a snowy mountain.",
+        "a young hiker is hiking in a winter mountain landscape.",
+        "someone can be seen hiking near snow covered peaks.",
+        "a view of a traveler hiking on the white snowy slope."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0027_person_snowy_mountain",
+      "split": "test",
+      "scene": "snowy mountain",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0027_person_snowy_mountain.png",
+      "feature_file": "0027_person_snowy_mountain.npz",
+      "captions": [
+        "a person hiking on a snowy mountain.",
+        "a young hiker is hiking in a winter mountain landscape.",
+        "someone can be seen hiking near snow covered peaks.",
+        "a view of a traveler hiking on the white snowy slope."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0028_dog_snowy_mountain",
+      "split": "train",
+      "scene": "snowy mountain",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0028_dog_snowy_mountain.png",
+      "feature_file": "0028_dog_snowy_mountain.npz",
+      "captions": [
+        "a brown dog playing on a snowy mountain.",
+        "a playful dog is playing in a winter mountain landscape.",
+        "a happy dog can be seen playing near snow covered peaks.",
+        "a view of a dog playing on the white snowy slope."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0029_dog_snowy_mountain",
+      "split": "train",
+      "scene": "snowy mountain",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0029_dog_snowy_mountain.png",
+      "feature_file": "0029_dog_snowy_mountain.npz",
+      "captions": [
+        "a brown dog playing on a snowy mountain.",
+        "a playful dog is playing in a winter mountain landscape.",
+        "a happy dog can be seen playing near snow covered peaks.",
+        "a view of a dog playing on the white snowy slope."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0030_dog_snowy_mountain",
+      "split": "val",
+      "scene": "snowy mountain",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0030_dog_snowy_mountain.png",
+      "feature_file": "0030_dog_snowy_mountain.npz",
+      "captions": [
+        "a brown dog playing on a snowy mountain.",
+        "a playful dog is playing in a winter mountain landscape.",
+        "a happy dog can be seen playing near snow covered peaks.",
+        "a view of a dog playing on the white snowy slope."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0031_dog_snowy_mountain",
+      "split": "test",
+      "scene": "snowy mountain",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0031_dog_snowy_mountain.png",
+      "feature_file": "0031_dog_snowy_mountain.npz",
+      "captions": [
+        "a brown dog playing on a snowy mountain.",
+        "a playful dog is playing in a winter mountain landscape.",
+        "a happy dog can be seen playing near snow covered peaks.",
+        "a view of a dog playing on the white snowy slope."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0032_car_snowy_mountain",
+      "split": "train",
+      "scene": "snowy mountain",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0032_car_snowy_mountain.png",
+      "feature_file": "0032_car_snowy_mountain.npz",
+      "captions": [
+        "a red car driving on a snowy mountain.",
+        "a compact car is driving in a winter mountain landscape.",
+        "a bright red sedan can be seen driving near snow covered peaks.",
+        "a view of a car driving on the white snowy slope."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0033_car_snowy_mountain",
+      "split": "train",
+      "scene": "snowy mountain",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0033_car_snowy_mountain.png",
+      "feature_file": "0033_car_snowy_mountain.npz",
+      "captions": [
+        "a red car driving on a snowy mountain.",
+        "a compact car is driving in a winter mountain landscape.",
+        "a bright red sedan can be seen driving near snow covered peaks.",
+        "a view of a car driving on the white snowy slope."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0034_car_snowy_mountain",
+      "split": "val",
+      "scene": "snowy mountain",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0034_car_snowy_mountain.png",
+      "feature_file": "0034_car_snowy_mountain.npz",
+      "captions": [
+        "a red car driving on a snowy mountain.",
+        "a compact car is driving in a winter mountain landscape.",
+        "a bright red sedan can be seen driving near snow covered peaks.",
+        "a view of a car driving on the white snowy slope."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0035_car_snowy_mountain",
+      "split": "test",
+      "scene": "snowy mountain",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0035_car_snowy_mountain.png",
+      "feature_file": "0035_car_snowy_mountain.npz",
+      "captions": [
+        "a red car driving on a snowy mountain.",
+        "a compact car is driving in a winter mountain landscape.",
+        "a bright red sedan can be seen driving near snow covered peaks.",
+        "a view of a car driving on the white snowy slope."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0036_boat_snowy_mountain",
+      "split": "train",
+      "scene": "snowy mountain",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0036_boat_snowy_mountain.png",
+      "feature_file": "0036_boat_snowy_mountain.npz",
+      "captions": [
+        "a white boat docked on a snowy mountain.",
+        "a small sailboat is docked in a winter mountain landscape.",
+        "a wooden boat can be seen docked near snow covered peaks.",
+        "a view of a boat docked on the white snowy slope."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0037_boat_snowy_mountain",
+      "split": "train",
+      "scene": "snowy mountain",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0037_boat_snowy_mountain.png",
+      "feature_file": "0037_boat_snowy_mountain.npz",
+      "captions": [
+        "a white boat docked on a snowy mountain.",
+        "a small sailboat is docked in a winter mountain landscape.",
+        "a wooden boat can be seen docked near snow covered peaks.",
+        "a view of a boat docked on the white snowy slope."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0038_boat_snowy_mountain",
+      "split": "val",
+      "scene": "snowy mountain",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0038_boat_snowy_mountain.png",
+      "feature_file": "0038_boat_snowy_mountain.npz",
+      "captions": [
+        "a white boat docked on a snowy mountain.",
+        "a small sailboat is docked in a winter mountain landscape.",
+        "a wooden boat can be seen docked near snow covered peaks.",
+        "a view of a boat docked on the white snowy slope."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0039_boat_snowy_mountain",
+      "split": "test",
+      "scene": "snowy mountain",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0039_boat_snowy_mountain.png",
+      "feature_file": "0039_boat_snowy_mountain.npz",
+      "captions": [
+        "a white boat docked on a snowy mountain.",
+        "a small sailboat is docked in a winter mountain landscape.",
+        "a wooden boat can be seen docked near snow covered peaks.",
+        "a view of a boat docked on the white snowy slope."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0040_airplane_snowy_mountain",
+      "split": "train",
+      "scene": "snowy mountain",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0040_airplane_snowy_mountain.png",
+      "feature_file": "0040_airplane_snowy_mountain.npz",
+      "captions": [
+        "a silver airplane soaring on a snowy mountain.",
+        "a passenger plane is soaring in a winter mountain landscape.",
+        "a flying jet can be seen soaring near snow covered peaks.",
+        "a view of an airplane soaring on the white snowy slope."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0041_airplane_snowy_mountain",
+      "split": "train",
+      "scene": "snowy mountain",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0041_airplane_snowy_mountain.png",
+      "feature_file": "0041_airplane_snowy_mountain.npz",
+      "captions": [
+        "a silver airplane soaring on a snowy mountain.",
+        "a passenger plane is soaring in a winter mountain landscape.",
+        "a flying jet can be seen soaring near snow covered peaks.",
+        "a view of an airplane soaring on the white snowy slope."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0042_airplane_snowy_mountain",
+      "split": "val",
+      "scene": "snowy mountain",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0042_airplane_snowy_mountain.png",
+      "feature_file": "0042_airplane_snowy_mountain.npz",
+      "captions": [
+        "a silver airplane soaring on a snowy mountain.",
+        "a passenger plane is soaring in a winter mountain landscape.",
+        "a flying jet can be seen soaring near snow covered peaks.",
+        "a view of an airplane soaring on the white snowy slope."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0043_airplane_snowy_mountain",
+      "split": "test",
+      "scene": "snowy mountain",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0043_airplane_snowy_mountain.png",
+      "feature_file": "0043_airplane_snowy_mountain.npz",
+      "captions": [
+        "a silver airplane soaring on a snowy mountain.",
+        "a passenger plane is soaring in a winter mountain landscape.",
+        "a flying jet can be seen soaring near snow covered peaks.",
+        "a view of an airplane soaring on the white snowy slope."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0044_bicycle_snowy_mountain",
+      "split": "train",
+      "scene": "snowy mountain",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0044_bicycle_snowy_mountain.png",
+      "feature_file": "0044_bicycle_snowy_mountain.npz",
+      "captions": [
+        "a yellow bicycle leaning on a snowy mountain.",
+        "a bright bike is leaning in a winter mountain landscape.",
+        "a bicycle can be seen leaning near snow covered peaks.",
+        "a view of a road bike leaning on the white snowy slope."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0045_bicycle_snowy_mountain",
+      "split": "train",
+      "scene": "snowy mountain",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0045_bicycle_snowy_mountain.png",
+      "feature_file": "0045_bicycle_snowy_mountain.npz",
+      "captions": [
+        "a yellow bicycle leaning on a snowy mountain.",
+        "a bright bike is leaning in a winter mountain landscape.",
+        "a bicycle can be seen leaning near snow covered peaks.",
+        "a view of a road bike leaning on the white snowy slope."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0046_bicycle_snowy_mountain",
+      "split": "val",
+      "scene": "snowy mountain",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0046_bicycle_snowy_mountain.png",
+      "feature_file": "0046_bicycle_snowy_mountain.npz",
+      "captions": [
+        "a yellow bicycle leaning on a snowy mountain.",
+        "a bright bike is leaning in a winter mountain landscape.",
+        "a bicycle can be seen leaning near snow covered peaks.",
+        "a view of a road bike leaning on the white snowy slope."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0047_bicycle_snowy_mountain",
+      "split": "test",
+      "scene": "snowy mountain",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0047_bicycle_snowy_mountain.png",
+      "feature_file": "0047_bicycle_snowy_mountain.npz",
+      "captions": [
+        "a yellow bicycle leaning on a snowy mountain.",
+        "a bright bike is leaning in a winter mountain landscape.",
+        "a bicycle can be seen leaning near snow covered peaks.",
+        "a view of a road bike leaning on the white snowy slope."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0048_person_green_park",
+      "split": "train",
+      "scene": "green park",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0048_person_green_park.png",
+      "feature_file": "0048_person_green_park.npz",
+      "captions": [
+        "a person standing in a green park.",
+        "a young hiker is standing on a grassy field with trees.",
+        "someone can be seen standing under trees in a sunny park.",
+        "a view of a traveler standing across a lush green meadow."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0049_person_green_park",
+      "split": "train",
+      "scene": "green park",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0049_person_green_park.png",
+      "feature_file": "0049_person_green_park.npz",
+      "captions": [
+        "a person standing in a green park.",
+        "a young hiker is standing on a grassy field with trees.",
+        "someone can be seen standing under trees in a sunny park.",
+        "a view of a traveler standing across a lush green meadow."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0050_person_green_park",
+      "split": "val",
+      "scene": "green park",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0050_person_green_park.png",
+      "feature_file": "0050_person_green_park.npz",
+      "captions": [
+        "a person standing in a green park.",
+        "a young hiker is standing on a grassy field with trees.",
+        "someone can be seen standing under trees in a sunny park.",
+        "a view of a traveler standing across a lush green meadow."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0051_person_green_park",
+      "split": "test",
+      "scene": "green park",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0051_person_green_park.png",
+      "feature_file": "0051_person_green_park.npz",
+      "captions": [
+        "a person standing in a green park.",
+        "a young hiker is standing on a grassy field with trees.",
+        "someone can be seen standing under trees in a sunny park.",
+        "a view of a traveler standing across a lush green meadow."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0052_dog_green_park",
+      "split": "train",
+      "scene": "green park",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0052_dog_green_park.png",
+      "feature_file": "0052_dog_green_park.npz",
+      "captions": [
+        "a brown dog running in a green park.",
+        "a playful dog is running on a grassy field with trees.",
+        "a happy dog can be seen running under trees in a sunny park.",
+        "a view of a dog running across a lush green meadow."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0053_dog_green_park",
+      "split": "train",
+      "scene": "green park",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0053_dog_green_park.png",
+      "feature_file": "0053_dog_green_park.npz",
+      "captions": [
+        "a brown dog running in a green park.",
+        "a playful dog is running on a grassy field with trees.",
+        "a happy dog can be seen running under trees in a sunny park.",
+        "a view of a dog running across a lush green meadow."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0054_dog_green_park",
+      "split": "val",
+      "scene": "green park",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0054_dog_green_park.png",
+      "feature_file": "0054_dog_green_park.npz",
+      "captions": [
+        "a brown dog running in a green park.",
+        "a playful dog is running on a grassy field with trees.",
+        "a happy dog can be seen running under trees in a sunny park.",
+        "a view of a dog running across a lush green meadow."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0055_dog_green_park",
+      "split": "test",
+      "scene": "green park",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0055_dog_green_park.png",
+      "feature_file": "0055_dog_green_park.npz",
+      "captions": [
+        "a brown dog running in a green park.",
+        "a playful dog is running on a grassy field with trees.",
+        "a happy dog can be seen running under trees in a sunny park.",
+        "a view of a dog running across a lush green meadow."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0056_car_green_park",
+      "split": "train",
+      "scene": "green park",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0056_car_green_park.png",
+      "feature_file": "0056_car_green_park.npz",
+      "captions": [
+        "a red car parked in a green park.",
+        "a compact car is parked on a grassy field with trees.",
+        "a bright red sedan can be seen parked under trees in a sunny park.",
+        "a view of a car parked across a lush green meadow."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0057_car_green_park",
+      "split": "train",
+      "scene": "green park",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0057_car_green_park.png",
+      "feature_file": "0057_car_green_park.npz",
+      "captions": [
+        "a red car parked in a green park.",
+        "a compact car is parked on a grassy field with trees.",
+        "a bright red sedan can be seen parked under trees in a sunny park.",
+        "a view of a car parked across a lush green meadow."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0058_car_green_park",
+      "split": "val",
+      "scene": "green park",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0058_car_green_park.png",
+      "feature_file": "0058_car_green_park.npz",
+      "captions": [
+        "a red car parked in a green park.",
+        "a compact car is parked on a grassy field with trees.",
+        "a bright red sedan can be seen parked under trees in a sunny park.",
+        "a view of a car parked across a lush green meadow."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0059_car_green_park",
+      "split": "test",
+      "scene": "green park",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0059_car_green_park.png",
+      "feature_file": "0059_car_green_park.npz",
+      "captions": [
+        "a red car parked in a green park.",
+        "a compact car is parked on a grassy field with trees.",
+        "a bright red sedan can be seen parked under trees in a sunny park.",
+        "a view of a car parked across a lush green meadow."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0060_boat_green_park",
+      "split": "train",
+      "scene": "green park",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0060_boat_green_park.png",
+      "feature_file": "0060_boat_green_park.npz",
+      "captions": [
+        "a white boat parked in a green park.",
+        "a small sailboat is parked on a grassy field with trees.",
+        "a wooden boat can be seen parked under trees in a sunny park.",
+        "a view of a boat parked across a lush green meadow."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0061_boat_green_park",
+      "split": "train",
+      "scene": "green park",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0061_boat_green_park.png",
+      "feature_file": "0061_boat_green_park.npz",
+      "captions": [
+        "a white boat parked in a green park.",
+        "a small sailboat is parked on a grassy field with trees.",
+        "a wooden boat can be seen parked under trees in a sunny park.",
+        "a view of a boat parked across a lush green meadow."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0062_boat_green_park",
+      "split": "val",
+      "scene": "green park",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0062_boat_green_park.png",
+      "feature_file": "0062_boat_green_park.npz",
+      "captions": [
+        "a white boat parked in a green park.",
+        "a small sailboat is parked on a grassy field with trees.",
+        "a wooden boat can be seen parked under trees in a sunny park.",
+        "a view of a boat parked across a lush green meadow."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0063_boat_green_park",
+      "split": "test",
+      "scene": "green park",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0063_boat_green_park.png",
+      "feature_file": "0063_boat_green_park.npz",
+      "captions": [
+        "a white boat parked in a green park.",
+        "a small sailboat is parked on a grassy field with trees.",
+        "a wooden boat can be seen parked under trees in a sunny park.",
+        "a view of a boat parked across a lush green meadow."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0064_airplane_green_park",
+      "split": "train",
+      "scene": "green park",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0064_airplane_green_park.png",
+      "feature_file": "0064_airplane_green_park.npz",
+      "captions": [
+        "a silver airplane flying in a green park.",
+        "a passenger plane is flying on a grassy field with trees.",
+        "a flying jet can be seen flying under trees in a sunny park.",
+        "a view of an airplane flying across a lush green meadow."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0065_airplane_green_park",
+      "split": "train",
+      "scene": "green park",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0065_airplane_green_park.png",
+      "feature_file": "0065_airplane_green_park.npz",
+      "captions": [
+        "a silver airplane flying in a green park.",
+        "a passenger plane is flying on a grassy field with trees.",
+        "a flying jet can be seen flying under trees in a sunny park.",
+        "a view of an airplane flying across a lush green meadow."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0066_airplane_green_park",
+      "split": "val",
+      "scene": "green park",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0066_airplane_green_park.png",
+      "feature_file": "0066_airplane_green_park.npz",
+      "captions": [
+        "a silver airplane flying in a green park.",
+        "a passenger plane is flying on a grassy field with trees.",
+        "a flying jet can be seen flying under trees in a sunny park.",
+        "a view of an airplane flying across a lush green meadow."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0067_airplane_green_park",
+      "split": "test",
+      "scene": "green park",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0067_airplane_green_park.png",
+      "feature_file": "0067_airplane_green_park.npz",
+      "captions": [
+        "a silver airplane flying in a green park.",
+        "a passenger plane is flying on a grassy field with trees.",
+        "a flying jet can be seen flying under trees in a sunny park.",
+        "a view of an airplane flying across a lush green meadow."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0068_bicycle_green_park",
+      "split": "train",
+      "scene": "green park",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0068_bicycle_green_park.png",
+      "feature_file": "0068_bicycle_green_park.npz",
+      "captions": [
+        "a yellow bicycle riding in a green park.",
+        "a bright bike is riding on a grassy field with trees.",
+        "a bicycle can be seen riding under trees in a sunny park.",
+        "a view of a road bike riding across a lush green meadow."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0069_bicycle_green_park",
+      "split": "train",
+      "scene": "green park",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0069_bicycle_green_park.png",
+      "feature_file": "0069_bicycle_green_park.npz",
+      "captions": [
+        "a yellow bicycle riding in a green park.",
+        "a bright bike is riding on a grassy field with trees.",
+        "a bicycle can be seen riding under trees in a sunny park.",
+        "a view of a road bike riding across a lush green meadow."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0070_bicycle_green_park",
+      "split": "val",
+      "scene": "green park",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0070_bicycle_green_park.png",
+      "feature_file": "0070_bicycle_green_park.npz",
+      "captions": [
+        "a yellow bicycle riding in a green park.",
+        "a bright bike is riding on a grassy field with trees.",
+        "a bicycle can be seen riding under trees in a sunny park.",
+        "a view of a road bike riding across a lush green meadow."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0071_bicycle_green_park",
+      "split": "test",
+      "scene": "green park",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0071_bicycle_green_park.png",
+      "feature_file": "0071_bicycle_green_park.npz",
+      "captions": [
+        "a yellow bicycle riding in a green park.",
+        "a bright bike is riding on a grassy field with trees.",
+        "a bicycle can be seen riding under trees in a sunny park.",
+        "a view of a road bike riding across a lush green meadow."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0072_person_night_city",
+      "split": "train",
+      "scene": "night city",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0072_person_night_city.png",
+      "feature_file": "0072_person_night_city.npz",
+      "captions": [
+        "a person walking on a city street at night.",
+        "a young hiker is walking under dark night city lights.",
+        "someone can be seen walking along a downtown street at night.",
+        "a view of a traveler walking near glowing buildings at night."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0073_person_night_city",
+      "split": "train",
+      "scene": "night city",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0073_person_night_city.png",
+      "feature_file": "0073_person_night_city.npz",
+      "captions": [
+        "a person walking on a city street at night.",
+        "a young hiker is walking under dark night city lights.",
+        "someone can be seen walking along a downtown street at night.",
+        "a view of a traveler walking near glowing buildings at night."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0074_person_night_city",
+      "split": "val",
+      "scene": "night city",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0074_person_night_city.png",
+      "feature_file": "0074_person_night_city.npz",
+      "captions": [
+        "a person walking on a city street at night.",
+        "a young hiker is walking under dark night city lights.",
+        "someone can be seen walking along a downtown street at night.",
+        "a view of a traveler walking near glowing buildings at night."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0075_person_night_city",
+      "split": "test",
+      "scene": "night city",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0075_person_night_city.png",
+      "feature_file": "0075_person_night_city.npz",
+      "captions": [
+        "a person walking on a city street at night.",
+        "a young hiker is walking under dark night city lights.",
+        "someone can be seen walking along a downtown street at night.",
+        "a view of a traveler walking near glowing buildings at night."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0076_dog_night_city",
+      "split": "train",
+      "scene": "night city",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0076_dog_night_city.png",
+      "feature_file": "0076_dog_night_city.npz",
+      "captions": [
+        "a brown dog walking on a city street at night.",
+        "a playful dog is walking under dark night city lights.",
+        "a happy dog can be seen walking along a downtown street at night.",
+        "a view of a dog walking near glowing buildings at night."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0077_dog_night_city",
+      "split": "train",
+      "scene": "night city",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0077_dog_night_city.png",
+      "feature_file": "0077_dog_night_city.npz",
+      "captions": [
+        "a brown dog walking on a city street at night.",
+        "a playful dog is walking under dark night city lights.",
+        "a happy dog can be seen walking along a downtown street at night.",
+        "a view of a dog walking near glowing buildings at night."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0078_dog_night_city",
+      "split": "val",
+      "scene": "night city",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0078_dog_night_city.png",
+      "feature_file": "0078_dog_night_city.npz",
+      "captions": [
+        "a brown dog walking on a city street at night.",
+        "a playful dog is walking under dark night city lights.",
+        "a happy dog can be seen walking along a downtown street at night.",
+        "a view of a dog walking near glowing buildings at night."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0079_dog_night_city",
+      "split": "test",
+      "scene": "night city",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0079_dog_night_city.png",
+      "feature_file": "0079_dog_night_city.npz",
+      "captions": [
+        "a brown dog walking on a city street at night.",
+        "a playful dog is walking under dark night city lights.",
+        "a happy dog can be seen walking along a downtown street at night.",
+        "a view of a dog walking near glowing buildings at night."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0080_car_night_city",
+      "split": "train",
+      "scene": "night city",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0080_car_night_city.png",
+      "feature_file": "0080_car_night_city.npz",
+      "captions": [
+        "a red car driving on a city street at night.",
+        "a compact car is driving under dark night city lights.",
+        "a bright red sedan can be seen driving along a downtown street at night.",
+        "a view of a car driving near glowing buildings at night."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0081_car_night_city",
+      "split": "train",
+      "scene": "night city",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0081_car_night_city.png",
+      "feature_file": "0081_car_night_city.npz",
+      "captions": [
+        "a red car driving on a city street at night.",
+        "a compact car is driving under dark night city lights.",
+        "a bright red sedan can be seen driving along a downtown street at night.",
+        "a view of a car driving near glowing buildings at night."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0082_car_night_city",
+      "split": "val",
+      "scene": "night city",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0082_car_night_city.png",
+      "feature_file": "0082_car_night_city.npz",
+      "captions": [
+        "a red car driving on a city street at night.",
+        "a compact car is driving under dark night city lights.",
+        "a bright red sedan can be seen driving along a downtown street at night.",
+        "a view of a car driving near glowing buildings at night."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0083_car_night_city",
+      "split": "test",
+      "scene": "night city",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0083_car_night_city.png",
+      "feature_file": "0083_car_night_city.npz",
+      "captions": [
+        "a red car driving on a city street at night.",
+        "a compact car is driving under dark night city lights.",
+        "a bright red sedan can be seen driving along a downtown street at night.",
+        "a view of a car driving near glowing buildings at night."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0084_boat_night_city",
+      "split": "train",
+      "scene": "night city",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0084_boat_night_city.png",
+      "feature_file": "0084_boat_night_city.npz",
+      "captions": [
+        "a white boat moored on a city street at night.",
+        "a small sailboat is moored under dark night city lights.",
+        "a wooden boat can be seen moored along a downtown street at night.",
+        "a view of a boat moored near glowing buildings at night."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0085_boat_night_city",
+      "split": "train",
+      "scene": "night city",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0085_boat_night_city.png",
+      "feature_file": "0085_boat_night_city.npz",
+      "captions": [
+        "a white boat moored on a city street at night.",
+        "a small sailboat is moored under dark night city lights.",
+        "a wooden boat can be seen moored along a downtown street at night.",
+        "a view of a boat moored near glowing buildings at night."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0086_boat_night_city",
+      "split": "val",
+      "scene": "night city",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0086_boat_night_city.png",
+      "feature_file": "0086_boat_night_city.npz",
+      "captions": [
+        "a white boat moored on a city street at night.",
+        "a small sailboat is moored under dark night city lights.",
+        "a wooden boat can be seen moored along a downtown street at night.",
+        "a view of a boat moored near glowing buildings at night."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0087_boat_night_city",
+      "split": "test",
+      "scene": "night city",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0087_boat_night_city.png",
+      "feature_file": "0087_boat_night_city.npz",
+      "captions": [
+        "a white boat moored on a city street at night.",
+        "a small sailboat is moored under dark night city lights.",
+        "a wooden boat can be seen moored along a downtown street at night.",
+        "a view of a boat moored near glowing buildings at night."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0088_airplane_night_city",
+      "split": "train",
+      "scene": "night city",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0088_airplane_night_city.png",
+      "feature_file": "0088_airplane_night_city.npz",
+      "captions": [
+        "a silver airplane flying on a city street at night.",
+        "a passenger plane is flying under dark night city lights.",
+        "a flying jet can be seen flying along a downtown street at night.",
+        "a view of an airplane flying near glowing buildings at night."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0089_airplane_night_city",
+      "split": "train",
+      "scene": "night city",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0089_airplane_night_city.png",
+      "feature_file": "0089_airplane_night_city.npz",
+      "captions": [
+        "a silver airplane flying on a city street at night.",
+        "a passenger plane is flying under dark night city lights.",
+        "a flying jet can be seen flying along a downtown street at night.",
+        "a view of an airplane flying near glowing buildings at night."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0090_airplane_night_city",
+      "split": "val",
+      "scene": "night city",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0090_airplane_night_city.png",
+      "feature_file": "0090_airplane_night_city.npz",
+      "captions": [
+        "a silver airplane flying on a city street at night.",
+        "a passenger plane is flying under dark night city lights.",
+        "a flying jet can be seen flying along a downtown street at night.",
+        "a view of an airplane flying near glowing buildings at night."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0091_airplane_night_city",
+      "split": "test",
+      "scene": "night city",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0091_airplane_night_city.png",
+      "feature_file": "0091_airplane_night_city.npz",
+      "captions": [
+        "a silver airplane flying on a city street at night.",
+        "a passenger plane is flying under dark night city lights.",
+        "a flying jet can be seen flying along a downtown street at night.",
+        "a view of an airplane flying near glowing buildings at night."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0092_bicycle_night_city",
+      "split": "train",
+      "scene": "night city",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0092_bicycle_night_city.png",
+      "feature_file": "0092_bicycle_night_city.npz",
+      "captions": [
+        "a yellow bicycle parked on a city street at night.",
+        "a bright bike is parked under dark night city lights.",
+        "a bicycle can be seen parked along a downtown street at night.",
+        "a view of a road bike parked near glowing buildings at night."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0093_bicycle_night_city",
+      "split": "train",
+      "scene": "night city",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0093_bicycle_night_city.png",
+      "feature_file": "0093_bicycle_night_city.npz",
+      "captions": [
+        "a yellow bicycle parked on a city street at night.",
+        "a bright bike is parked under dark night city lights.",
+        "a bicycle can be seen parked along a downtown street at night.",
+        "a view of a road bike parked near glowing buildings at night."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0094_bicycle_night_city",
+      "split": "val",
+      "scene": "night city",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0094_bicycle_night_city.png",
+      "feature_file": "0094_bicycle_night_city.npz",
+      "captions": [
+        "a yellow bicycle parked on a city street at night.",
+        "a bright bike is parked under dark night city lights.",
+        "a bicycle can be seen parked along a downtown street at night.",
+        "a view of a road bike parked near glowing buildings at night."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0095_bicycle_night_city",
+      "split": "test",
+      "scene": "night city",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0095_bicycle_night_city.png",
+      "feature_file": "0095_bicycle_night_city.npz",
+      "captions": [
+        "a yellow bicycle parked on a city street at night.",
+        "a bright bike is parked under dark night city lights.",
+        "a bicycle can be seen parked along a downtown street at night.",
+        "a view of a road bike parked near glowing buildings at night."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0096_person_sunset_desert",
+      "split": "train",
+      "scene": "sunset desert",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0096_person_sunset_desert.png",
+      "feature_file": "0096_person_sunset_desert.npz",
+      "captions": [
+        "a person standing in a desert at sunset.",
+        "a young hiker is standing under an orange sunset sky.",
+        "someone can be seen standing across golden sand dunes at dusk.",
+        "a view of a traveler standing during a warm sunset in the desert."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0097_person_sunset_desert",
+      "split": "train",
+      "scene": "sunset desert",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0097_person_sunset_desert.png",
+      "feature_file": "0097_person_sunset_desert.npz",
+      "captions": [
+        "a person standing in a desert at sunset.",
+        "a young hiker is standing under an orange sunset sky.",
+        "someone can be seen standing across golden sand dunes at dusk.",
+        "a view of a traveler standing during a warm sunset in the desert."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0098_person_sunset_desert",
+      "split": "val",
+      "scene": "sunset desert",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0098_person_sunset_desert.png",
+      "feature_file": "0098_person_sunset_desert.npz",
+      "captions": [
+        "a person standing in a desert at sunset.",
+        "a young hiker is standing under an orange sunset sky.",
+        "someone can be seen standing across golden sand dunes at dusk.",
+        "a view of a traveler standing during a warm sunset in the desert."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0099_person_sunset_desert",
+      "split": "test",
+      "scene": "sunset desert",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0099_person_sunset_desert.png",
+      "feature_file": "0099_person_sunset_desert.npz",
+      "captions": [
+        "a person standing in a desert at sunset.",
+        "a young hiker is standing under an orange sunset sky.",
+        "someone can be seen standing across golden sand dunes at dusk.",
+        "a view of a traveler standing during a warm sunset in the desert."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0100_dog_sunset_desert",
+      "split": "train",
+      "scene": "sunset desert",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0100_dog_sunset_desert.png",
+      "feature_file": "0100_dog_sunset_desert.npz",
+      "captions": [
+        "a brown dog running in a desert at sunset.",
+        "a playful dog is running under an orange sunset sky.",
+        "a happy dog can be seen running across golden sand dunes at dusk.",
+        "a view of a dog running during a warm sunset in the desert."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0101_dog_sunset_desert",
+      "split": "train",
+      "scene": "sunset desert",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0101_dog_sunset_desert.png",
+      "feature_file": "0101_dog_sunset_desert.npz",
+      "captions": [
+        "a brown dog running in a desert at sunset.",
+        "a playful dog is running under an orange sunset sky.",
+        "a happy dog can be seen running across golden sand dunes at dusk.",
+        "a view of a dog running during a warm sunset in the desert."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0102_dog_sunset_desert",
+      "split": "val",
+      "scene": "sunset desert",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0102_dog_sunset_desert.png",
+      "feature_file": "0102_dog_sunset_desert.npz",
+      "captions": [
+        "a brown dog running in a desert at sunset.",
+        "a playful dog is running under an orange sunset sky.",
+        "a happy dog can be seen running across golden sand dunes at dusk.",
+        "a view of a dog running during a warm sunset in the desert."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0103_dog_sunset_desert",
+      "split": "test",
+      "scene": "sunset desert",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0103_dog_sunset_desert.png",
+      "feature_file": "0103_dog_sunset_desert.npz",
+      "captions": [
+        "a brown dog running in a desert at sunset.",
+        "a playful dog is running under an orange sunset sky.",
+        "a happy dog can be seen running across golden sand dunes at dusk.",
+        "a view of a dog running during a warm sunset in the desert."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0104_car_sunset_desert",
+      "split": "train",
+      "scene": "sunset desert",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0104_car_sunset_desert.png",
+      "feature_file": "0104_car_sunset_desert.npz",
+      "captions": [
+        "a red car driving in a desert at sunset.",
+        "a compact car is driving under an orange sunset sky.",
+        "a bright red sedan can be seen driving across golden sand dunes at dusk.",
+        "a view of a car driving during a warm sunset in the desert."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0105_car_sunset_desert",
+      "split": "train",
+      "scene": "sunset desert",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0105_car_sunset_desert.png",
+      "feature_file": "0105_car_sunset_desert.npz",
+      "captions": [
+        "a red car driving in a desert at sunset.",
+        "a compact car is driving under an orange sunset sky.",
+        "a bright red sedan can be seen driving across golden sand dunes at dusk.",
+        "a view of a car driving during a warm sunset in the desert."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0106_car_sunset_desert",
+      "split": "val",
+      "scene": "sunset desert",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0106_car_sunset_desert.png",
+      "feature_file": "0106_car_sunset_desert.npz",
+      "captions": [
+        "a red car driving in a desert at sunset.",
+        "a compact car is driving under an orange sunset sky.",
+        "a bright red sedan can be seen driving across golden sand dunes at dusk.",
+        "a view of a car driving during a warm sunset in the desert."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0107_car_sunset_desert",
+      "split": "test",
+      "scene": "sunset desert",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0107_car_sunset_desert.png",
+      "feature_file": "0107_car_sunset_desert.npz",
+      "captions": [
+        "a red car driving in a desert at sunset.",
+        "a compact car is driving under an orange sunset sky.",
+        "a bright red sedan can be seen driving across golden sand dunes at dusk.",
+        "a view of a car driving during a warm sunset in the desert."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0108_boat_sunset_desert",
+      "split": "train",
+      "scene": "sunset desert",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0108_boat_sunset_desert.png",
+      "feature_file": "0108_boat_sunset_desert.npz",
+      "captions": [
+        "a white boat resting in a desert at sunset.",
+        "a small sailboat is resting under an orange sunset sky.",
+        "a wooden boat can be seen resting across golden sand dunes at dusk.",
+        "a view of a boat resting during a warm sunset in the desert."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0109_boat_sunset_desert",
+      "split": "train",
+      "scene": "sunset desert",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0109_boat_sunset_desert.png",
+      "feature_file": "0109_boat_sunset_desert.npz",
+      "captions": [
+        "a white boat resting in a desert at sunset.",
+        "a small sailboat is resting under an orange sunset sky.",
+        "a wooden boat can be seen resting across golden sand dunes at dusk.",
+        "a view of a boat resting during a warm sunset in the desert."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0110_boat_sunset_desert",
+      "split": "val",
+      "scene": "sunset desert",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0110_boat_sunset_desert.png",
+      "feature_file": "0110_boat_sunset_desert.npz",
+      "captions": [
+        "a white boat resting in a desert at sunset.",
+        "a small sailboat is resting under an orange sunset sky.",
+        "a wooden boat can be seen resting across golden sand dunes at dusk.",
+        "a view of a boat resting during a warm sunset in the desert."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0111_boat_sunset_desert",
+      "split": "test",
+      "scene": "sunset desert",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0111_boat_sunset_desert.png",
+      "feature_file": "0111_boat_sunset_desert.npz",
+      "captions": [
+        "a white boat resting in a desert at sunset.",
+        "a small sailboat is resting under an orange sunset sky.",
+        "a wooden boat can be seen resting across golden sand dunes at dusk.",
+        "a view of a boat resting during a warm sunset in the desert."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0112_airplane_sunset_desert",
+      "split": "train",
+      "scene": "sunset desert",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0112_airplane_sunset_desert.png",
+      "feature_file": "0112_airplane_sunset_desert.npz",
+      "captions": [
+        "a silver airplane flying in a desert at sunset.",
+        "a passenger plane is flying under an orange sunset sky.",
+        "a flying jet can be seen flying across golden sand dunes at dusk.",
+        "a view of an airplane flying during a warm sunset in the desert."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0113_airplane_sunset_desert",
+      "split": "train",
+      "scene": "sunset desert",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0113_airplane_sunset_desert.png",
+      "feature_file": "0113_airplane_sunset_desert.npz",
+      "captions": [
+        "a silver airplane flying in a desert at sunset.",
+        "a passenger plane is flying under an orange sunset sky.",
+        "a flying jet can be seen flying across golden sand dunes at dusk.",
+        "a view of an airplane flying during a warm sunset in the desert."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0114_airplane_sunset_desert",
+      "split": "val",
+      "scene": "sunset desert",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0114_airplane_sunset_desert.png",
+      "feature_file": "0114_airplane_sunset_desert.npz",
+      "captions": [
+        "a silver airplane flying in a desert at sunset.",
+        "a passenger plane is flying under an orange sunset sky.",
+        "a flying jet can be seen flying across golden sand dunes at dusk.",
+        "a view of an airplane flying during a warm sunset in the desert."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0115_airplane_sunset_desert",
+      "split": "test",
+      "scene": "sunset desert",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0115_airplane_sunset_desert.png",
+      "feature_file": "0115_airplane_sunset_desert.npz",
+      "captions": [
+        "a silver airplane flying in a desert at sunset.",
+        "a passenger plane is flying under an orange sunset sky.",
+        "a flying jet can be seen flying across golden sand dunes at dusk.",
+        "a view of an airplane flying during a warm sunset in the desert."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0116_bicycle_sunset_desert",
+      "split": "train",
+      "scene": "sunset desert",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0116_bicycle_sunset_desert.png",
+      "feature_file": "0116_bicycle_sunset_desert.npz",
+      "captions": [
+        "a yellow bicycle standing in a desert at sunset.",
+        "a bright bike is standing under an orange sunset sky.",
+        "a bicycle can be seen standing across golden sand dunes at dusk.",
+        "a view of a road bike standing during a warm sunset in the desert."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0117_bicycle_sunset_desert",
+      "split": "train",
+      "scene": "sunset desert",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0117_bicycle_sunset_desert.png",
+      "feature_file": "0117_bicycle_sunset_desert.npz",
+      "captions": [
+        "a yellow bicycle standing in a desert at sunset.",
+        "a bright bike is standing under an orange sunset sky.",
+        "a bicycle can be seen standing across golden sand dunes at dusk.",
+        "a view of a road bike standing during a warm sunset in the desert."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0118_bicycle_sunset_desert",
+      "split": "val",
+      "scene": "sunset desert",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0118_bicycle_sunset_desert.png",
+      "feature_file": "0118_bicycle_sunset_desert.npz",
+      "captions": [
+        "a yellow bicycle standing in a desert at sunset.",
+        "a bright bike is standing under an orange sunset sky.",
+        "a bicycle can be seen standing across golden sand dunes at dusk.",
+        "a view of a road bike standing during a warm sunset in the desert."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0119_bicycle_sunset_desert",
+      "split": "test",
+      "scene": "sunset desert",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0119_bicycle_sunset_desert.png",
+      "feature_file": "0119_bicycle_sunset_desert.npz",
+      "captions": [
+        "a yellow bicycle standing in a desert at sunset.",
+        "a bright bike is standing under an orange sunset sky.",
+        "a bicycle can be seen standing across golden sand dunes at dusk.",
+        "a view of a road bike standing during a warm sunset in the desert."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0120_person_blue_lake",
+      "split": "train",
+      "scene": "blue lake",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0120_person_blue_lake.png",
+      "feature_file": "0120_person_blue_lake.npz",
+      "captions": [
+        "a person resting on a calm blue lake.",
+        "a young hiker is resting over clear blue water.",
+        "someone can be seen resting by a peaceful mountain lake.",
+        "a view of a traveler resting across the wide blue water."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0121_person_blue_lake",
+      "split": "train",
+      "scene": "blue lake",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0121_person_blue_lake.png",
+      "feature_file": "0121_person_blue_lake.npz",
+      "captions": [
+        "a person resting on a calm blue lake.",
+        "a young hiker is resting over clear blue water.",
+        "someone can be seen resting by a peaceful mountain lake.",
+        "a view of a traveler resting across the wide blue water."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0122_person_blue_lake",
+      "split": "val",
+      "scene": "blue lake",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0122_person_blue_lake.png",
+      "feature_file": "0122_person_blue_lake.npz",
+      "captions": [
+        "a person resting on a calm blue lake.",
+        "a young hiker is resting over clear blue water.",
+        "someone can be seen resting by a peaceful mountain lake.",
+        "a view of a traveler resting across the wide blue water."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0123_person_blue_lake",
+      "split": "test",
+      "scene": "blue lake",
+      "object": "person",
+      "image_path": "data/sample_dataset/images/0123_person_blue_lake.png",
+      "feature_file": "0123_person_blue_lake.npz",
+      "captions": [
+        "a person resting on a calm blue lake.",
+        "a young hiker is resting over clear blue water.",
+        "someone can be seen resting by a peaceful mountain lake.",
+        "a view of a traveler resting across the wide blue water."
+      ],
+      "tags": [
+        "person"
+      ]
+    },
+    {
+      "image_id": "0124_dog_blue_lake",
+      "split": "train",
+      "scene": "blue lake",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0124_dog_blue_lake.png",
+      "feature_file": "0124_dog_blue_lake.npz",
+      "captions": [
+        "a brown dog sitting on a calm blue lake.",
+        "a playful dog is sitting over clear blue water.",
+        "a happy dog can be seen sitting by a peaceful mountain lake.",
+        "a view of a dog sitting across the wide blue water."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0125_dog_blue_lake",
+      "split": "train",
+      "scene": "blue lake",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0125_dog_blue_lake.png",
+      "feature_file": "0125_dog_blue_lake.npz",
+      "captions": [
+        "a brown dog sitting on a calm blue lake.",
+        "a playful dog is sitting over clear blue water.",
+        "a happy dog can be seen sitting by a peaceful mountain lake.",
+        "a view of a dog sitting across the wide blue water."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0126_dog_blue_lake",
+      "split": "val",
+      "scene": "blue lake",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0126_dog_blue_lake.png",
+      "feature_file": "0126_dog_blue_lake.npz",
+      "captions": [
+        "a brown dog sitting on a calm blue lake.",
+        "a playful dog is sitting over clear blue water.",
+        "a happy dog can be seen sitting by a peaceful mountain lake.",
+        "a view of a dog sitting across the wide blue water."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0127_dog_blue_lake",
+      "split": "test",
+      "scene": "blue lake",
+      "object": "dog",
+      "image_path": "data/sample_dataset/images/0127_dog_blue_lake.png",
+      "feature_file": "0127_dog_blue_lake.npz",
+      "captions": [
+        "a brown dog sitting on a calm blue lake.",
+        "a playful dog is sitting over clear blue water.",
+        "a happy dog can be seen sitting by a peaceful mountain lake.",
+        "a view of a dog sitting across the wide blue water."
+      ],
+      "tags": [
+        "dog"
+      ]
+    },
+    {
+      "image_id": "0128_car_blue_lake",
+      "split": "train",
+      "scene": "blue lake",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0128_car_blue_lake.png",
+      "feature_file": "0128_car_blue_lake.npz",
+      "captions": [
+        "a red car parked on a calm blue lake.",
+        "a compact car is parked over clear blue water.",
+        "a bright red sedan can be seen parked by a peaceful mountain lake.",
+        "a view of a car parked across the wide blue water."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0129_car_blue_lake",
+      "split": "train",
+      "scene": "blue lake",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0129_car_blue_lake.png",
+      "feature_file": "0129_car_blue_lake.npz",
+      "captions": [
+        "a red car parked on a calm blue lake.",
+        "a compact car is parked over clear blue water.",
+        "a bright red sedan can be seen parked by a peaceful mountain lake.",
+        "a view of a car parked across the wide blue water."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0130_car_blue_lake",
+      "split": "val",
+      "scene": "blue lake",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0130_car_blue_lake.png",
+      "feature_file": "0130_car_blue_lake.npz",
+      "captions": [
+        "a red car parked on a calm blue lake.",
+        "a compact car is parked over clear blue water.",
+        "a bright red sedan can be seen parked by a peaceful mountain lake.",
+        "a view of a car parked across the wide blue water."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0131_car_blue_lake",
+      "split": "test",
+      "scene": "blue lake",
+      "object": "car",
+      "image_path": "data/sample_dataset/images/0131_car_blue_lake.png",
+      "feature_file": "0131_car_blue_lake.npz",
+      "captions": [
+        "a red car parked on a calm blue lake.",
+        "a compact car is parked over clear blue water.",
+        "a bright red sedan can be seen parked by a peaceful mountain lake.",
+        "a view of a car parked across the wide blue water."
+      ],
+      "tags": [
+        "car"
+      ]
+    },
+    {
+      "image_id": "0132_boat_blue_lake",
+      "split": "train",
+      "scene": "blue lake",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0132_boat_blue_lake.png",
+      "feature_file": "0132_boat_blue_lake.npz",
+      "captions": [
+        "a white boat sailing on a calm blue lake.",
+        "a small sailboat is sailing over clear blue water.",
+        "a wooden boat can be seen sailing by a peaceful mountain lake.",
+        "a view of a boat sailing across the wide blue water."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0133_boat_blue_lake",
+      "split": "train",
+      "scene": "blue lake",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0133_boat_blue_lake.png",
+      "feature_file": "0133_boat_blue_lake.npz",
+      "captions": [
+        "a white boat sailing on a calm blue lake.",
+        "a small sailboat is sailing over clear blue water.",
+        "a wooden boat can be seen sailing by a peaceful mountain lake.",
+        "a view of a boat sailing across the wide blue water."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0134_boat_blue_lake",
+      "split": "val",
+      "scene": "blue lake",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0134_boat_blue_lake.png",
+      "feature_file": "0134_boat_blue_lake.npz",
+      "captions": [
+        "a white boat sailing on a calm blue lake.",
+        "a small sailboat is sailing over clear blue water.",
+        "a wooden boat can be seen sailing by a peaceful mountain lake.",
+        "a view of a boat sailing across the wide blue water."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0135_boat_blue_lake",
+      "split": "test",
+      "scene": "blue lake",
+      "object": "boat",
+      "image_path": "data/sample_dataset/images/0135_boat_blue_lake.png",
+      "feature_file": "0135_boat_blue_lake.npz",
+      "captions": [
+        "a white boat sailing on a calm blue lake.",
+        "a small sailboat is sailing over clear blue water.",
+        "a wooden boat can be seen sailing by a peaceful mountain lake.",
+        "a view of a boat sailing across the wide blue water."
+      ],
+      "tags": [
+        "boat"
+      ]
+    },
+    {
+      "image_id": "0136_airplane_blue_lake",
+      "split": "train",
+      "scene": "blue lake",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0136_airplane_blue_lake.png",
+      "feature_file": "0136_airplane_blue_lake.npz",
+      "captions": [
+        "a silver airplane soaring on a calm blue lake.",
+        "a passenger plane is soaring over clear blue water.",
+        "a flying jet can be seen soaring by a peaceful mountain lake.",
+        "a view of an airplane soaring across the wide blue water."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0137_airplane_blue_lake",
+      "split": "train",
+      "scene": "blue lake",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0137_airplane_blue_lake.png",
+      "feature_file": "0137_airplane_blue_lake.npz",
+      "captions": [
+        "a silver airplane soaring on a calm blue lake.",
+        "a passenger plane is soaring over clear blue water.",
+        "a flying jet can be seen soaring by a peaceful mountain lake.",
+        "a view of an airplane soaring across the wide blue water."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0138_airplane_blue_lake",
+      "split": "val",
+      "scene": "blue lake",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0138_airplane_blue_lake.png",
+      "feature_file": "0138_airplane_blue_lake.npz",
+      "captions": [
+        "a silver airplane soaring on a calm blue lake.",
+        "a passenger plane is soaring over clear blue water.",
+        "a flying jet can be seen soaring by a peaceful mountain lake.",
+        "a view of an airplane soaring across the wide blue water."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0139_airplane_blue_lake",
+      "split": "test",
+      "scene": "blue lake",
+      "object": "airplane",
+      "image_path": "data/sample_dataset/images/0139_airplane_blue_lake.png",
+      "feature_file": "0139_airplane_blue_lake.npz",
+      "captions": [
+        "a silver airplane soaring on a calm blue lake.",
+        "a passenger plane is soaring over clear blue water.",
+        "a flying jet can be seen soaring by a peaceful mountain lake.",
+        "a view of an airplane soaring across the wide blue water."
+      ],
+      "tags": [
+        "airplane"
+      ]
+    },
+    {
+      "image_id": "0140_bicycle_blue_lake",
+      "split": "train",
+      "scene": "blue lake",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0140_bicycle_blue_lake.png",
+      "feature_file": "0140_bicycle_blue_lake.npz",
+      "captions": [
+        "a yellow bicycle parked on a calm blue lake.",
+        "a bright bike is parked over clear blue water.",
+        "a bicycle can be seen parked by a peaceful mountain lake.",
+        "a view of a road bike parked across the wide blue water."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0141_bicycle_blue_lake",
+      "split": "train",
+      "scene": "blue lake",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0141_bicycle_blue_lake.png",
+      "feature_file": "0141_bicycle_blue_lake.npz",
+      "captions": [
+        "a yellow bicycle parked on a calm blue lake.",
+        "a bright bike is parked over clear blue water.",
+        "a bicycle can be seen parked by a peaceful mountain lake.",
+        "a view of a road bike parked across the wide blue water."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0142_bicycle_blue_lake",
+      "split": "val",
+      "scene": "blue lake",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0142_bicycle_blue_lake.png",
+      "feature_file": "0142_bicycle_blue_lake.npz",
+      "captions": [
+        "a yellow bicycle parked on a calm blue lake.",
+        "a bright bike is parked over clear blue water.",
+        "a bicycle can be seen parked by a peaceful mountain lake.",
+        "a view of a road bike parked across the wide blue water."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    },
+    {
+      "image_id": "0143_bicycle_blue_lake",
+      "split": "test",
+      "scene": "blue lake",
+      "object": "bicycle",
+      "image_path": "data/sample_dataset/images/0143_bicycle_blue_lake.png",
+      "feature_file": "0143_bicycle_blue_lake.npz",
+      "captions": [
+        "a yellow bicycle parked on a calm blue lake.",
+        "a bright bike is parked over clear blue water.",
+        "a bicycle can be seen parked by a peaceful mountain lake.",
+        "a view of a road bike parked across the wide blue water."
+      ],
+      "tags": [
+        "bicycle"
+      ]
+    }
+  ]
+}

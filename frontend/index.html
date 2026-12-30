@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hybrid VinVL–DINOv2 Research Platform</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">VD</div>
+      <div>
+        <div class="brand-title">VinVL–DINOv2 Lab</div>
+        <div class="brand-sub">Adaptive Fusion &amp; Cross-Attn</div>
+      </div>
+    </div>
+
+    <div class="nav-group-label">Research Platform</div>
+    <button class="nav-btn active" data-page="overview"><span class="nav-ico">◈</span> Overview</button>
+    <button class="nav-btn" data-page="caption"><span class="nav-ico">◉</span> Live Captioning</button>
+    <button class="nav-btn" data-page="analysis"><span class="nav-ico">◎</span> Visual Analysis</button>
+    <button class="nav-btn" data-page="compare"><span class="nav-ico">⇄</span> Model Comparison</button>
+
+    <div class="nav-group-label">Benchmarks &amp; Ops</div>
+    <button class="nav-btn" data-page="training"><span class="nav-ico">∿</span> Training Monitor</button>
+    <button class="nav-btn" data-page="evaluation"><span class="nav-ico">▦</span> Evaluation Analytics</button>
+    <button class="nav-btn" data-page="history"><span class="nav-ico">◷</span> Experiment History</button>
+
+    <div class="sidebar-footer" id="sidebarStatus">
+      <div><span class="status-dot"></span>Loading system telemetry...</div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 class="page-title">Hybrid VinVL–DINOv2 Image Captioning</h1>
+        <p class="page-desc">
+          Improving image captioning accuracy by fusing object-level region features with DINOv2 global scene representations via Adaptive Feature Fusion (FiLM + Gate + SE) and Bidirectional Cross-Attention.
+        </p>
+      </div>
+      <div class="pill-row" id="headerPills">
+        <span class="pill">PICO Research System</span>
+      </div>
+    </header>
+
+    <!-- 1. OVERVIEW -->
+    <section id="page-overview" class="page active">
+      <div class="grid g4 mb16" id="overviewKpis"></div>
+
+      <div class="grid g2 mb16">
+        <div class="card">
+          <div class="card-header"><h2>System &amp; Hardware Readiness</h2><span class="pill green" id="hwBadge">Checking...</span></div>
+          <div class="kv-grid" id="hwGrid"></div>
+          <div class="banner mt16" id="integrityNotice">
+            Loading research integrity status...
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Dataset &amp; Checkpoint Status</h2><span class="pill violet">COCO Karpathy Ready</span></div>
+          <div id="datasetStatusBox"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>Proposed Architecture Pipeline (PICO)</h2><span class="pill">Trainable End-to-End</span></div>
+        <div class="flow">
+          <div class="fnode">Input Image</div><span class="farrow">→</span>
+          <div class="fnode">VinVL Encoder<br><span style="font-size:10px;color:var(--muted)">2048-d + 6-d box + tags</span></div>
+          <span class="farrow">+</span>
+          <div class="fnode hi">DINOv2 Encoder<br><span style="font-size:10px;color:#bae6fd">[CLS] + Spatial Patches</span></div><span class="farrow">→</span>
+          <div class="fnode hi">Adaptive Fusion (AFFM)<br><span style="font-size:10px;color:#bae6fd">FiLM + Gate + SE</span></div><span class="farrow">→</span>
+          <div class="fnode hi">Cross-Attention (CRM)<br><span style="font-size:10px;color:#bae6fd">Bidirectional + SwiGLU</span></div><span class="farrow">→</span>
+          <div class="fnode">Transformer Decoder<br><span style="font-size:10px;color:var(--muted)">CE → SCST (k=5) + Beam</span></div><span class="farrow">→</span>
+          <div class="fnode out">Caption &amp; Metrics</div>
+        </div>
+        <div class="grid g3 mt16">
+          <div class="kv"><div class="kv-k">Mode 1 (Primary Research)</div><div class="kv-v" style="color:var(--cyan)">Hybrid VinVL–DINOv2</div><div class="kpi-sub">Custom PyTorch AFFM + CRM + Decoder checkpoint</div></div>
+          <div class="kv"><div class="kv-k">Mode 2 (Baseline)</div><div class="kv-v">VinVL Baseline</div><div class="kpi-sub">Object-only region features + box coords + tags</div></div>
+          <div class="kv"><div class="kv-k">Mode 3 (Real-Photo Demo)</div><div class="kv-v" style="color:var(--violet)">Faster R-CNN + DINOv2 + BLIP</div><div class="kpi-sub">Separate pretrained demo — never mixed into benchmark tables</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LIVE CAPTIONING -->
+    <section id="page-caption" class="page">
+      <div class="card mb16">
+        <div class="card-header"><h2>Live Image Captioning</h2><span class="pill">JPG · JPEG · PNG · WEBP · BMP</span></div>
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="capFile" accept=".jpg,.jpeg,.png,.webp,.bmp,image/*" hidden>
+          <div class="dropzone-title">Drag &amp; drop an image here, or click to browse</div>
+          <div class="dropzone-sub">Images up to 16 MB · Processed locally with zero external image sharing</div>
+        </div>
+        <div class="preview-wrap" id="capPreview">
+          <img id="capPreviewImg" alt="Preview">
+          <div style="flex:1">
+            <div style="font-weight:700;color:var(--text-bright)" id="capFileName"></div>
+            <div style="font-size:12px;color:var(--muted)" id="capFileMeta"></div>
+          </div>
+          <button class="btn secondary sm" id="capRemoveBtn">Remove</button>
+        </div>
+
+        <div class="controls-row">
+          <div class="field" style="flex:2">
+            <label>Model Mode</label>
+            <select id="capMode">
+              <option value="real" selected>Mode 3 — Pretrained Real-Photo Demo (Faster R-CNN + DINOv2 + BLIP)</option>
+              <option value="hybrid">Mode 1 — Proposed Hybrid VinVL–DINOv2 (Custom Local Checkpoint)</option>
+              <option value="baseline">Mode 2 — VinVL Baseline (Custom Local Object-Only Checkpoint)</option>
+            </select>
+          </div>
+          <div class="field" style="max-width:160px">
+            <label>Beam Size</label>
+            <select id="capBeam">
+              <option value="1">1 (Greedy)</option>
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+          <button class="btn" id="capGenerateBtn">Generate Caption</button>
+        </div>
+
+        <div class="progress-wrap" id="capProgress">
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <div class="progress-msg" id="capProgressMsg">Running inference...</div>
+        </div>
+
+        <div style="margin-top:16px">
+          <div class="kpi-label">Or click a held-out test scene from the controlled ablation dataset (Mode 1 &amp; 2):</div>
+          <div class="samples" id="sampleGallery"></div>
+        </div>
+      </div>
+
+      <div class="grid g2" id="capResultArea" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <h2>Generated Caption Result</h2>
+            <div style="display:flex;gap:6px">
+              <button class="btn secondary sm" id="copyCapBtn">Copy</button>
+              <button class="btn secondary sm" id="downloadCapBtn">Download JSON</button>
+            </div>
+          </div>
+          <div id="capModeBadge" class="pill mb16"></div>
+          <div id="capMeta" class="kpi-sub mb16"></div>
+
+          <div class="cap-card" id="capPrimaryBox">
+            <div class="kpi-label" id="capPrimaryLbl">Generated Caption</div>
+            <div class="cap-text" id="capPrimaryTxt"></div>
+          </div>
+          <div class="cap-card ref" id="capRefBox" style="display:none">
+            <div class="kpi-label" style="color:var(--green)">Ground Truth Reference</div>
+            <div class="cap-text" id="capRefTxt" style="font-weight:500"></div>
+          </div>
+
+          <h3 class="mt16">Detected Objects &amp; Semantic Tags</h3>
+          <div class="chips" id="capChips"></div>
+
+          <div class="mt16" id="capGateSection">
+            <div class="kpi-sub" id="capGateLabel"></div>
+            <div class="bar-bg"><div class="bar-obj" id="capGateObj"></div><div class="bar-glb" id="capGateGlb"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Bounding Boxes &amp; Attention Preview</h2></div>
+          <img id="capVisImg" class="plot-img" alt="Visual diagnostics">
+          <div class="banner info mt16" id="capDetectorNote"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VISUAL FEATURE ANALYSIS -->
+    <section id="page-analysis" class="page">
+      <div class="card mb16">
+        <div class="card-header"><h2>Visual Feature Analysis &amp; Attention Diagnostics</h2><span class="pill">Derived From Real Model Tensors</span></div>
+        <div id="analysisEmpty" class="empty-state">
+          Run a caption on the <strong>Live Captioning</strong> page first — or inspect the latest measured ablation fusion diagnostics below.
+        </div>
+        <div id="analysisLive" style="display:none">
+          <div class="kv-grid mb16" id="analysisStats"></div>
+          <img id="analysisPlot" class="plot-img mb16" alt="Analysis overlay">
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-header"><h2>Adaptive Feature Fusion Gate Weights (Learned)</h2><span class="pill green" id="fusionSplitBadge">—</span></div>
+          <div class="chart-box"><canvas id="gateChart"></canvas></div>
+          <div class="kpi-sub mt16">Actual learned sigmoid gate α (VinVL object stream vs. 1−α DINOv2 global stream) from the evaluated Hybrid checkpoint.</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Cross-Attention Overlay Sample</h2></div>
+          <img src="/plots/fusion_gate_weights.png" class="plot-img" alt="Fusion Gate Plot">
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MODEL COMPARISON -->
+    <section id="page-compare" class="page">
+      <div class="card mb16">
+        <div class="card-header"><h2>Side-by-Side Model Comparison</h2><span class="pill">Same Image · 3 Distinct Pipelines</span></div>
+        <p class="kpi-sub">Upload one image to compare <strong>Mode 2 (VinVL Baseline)</strong>, <strong>Mode 1 (Proposed Hybrid VinVL–DINOv2)</strong>, and optional <strong>Mode 3 (Pretrained Real-Photo BLIP Demo)</strong> side by side.</p>
+        <div class="controls-row">
+          <input type="file" id="cmpFile" accept=".jpg,.jpeg,.png,.webp,.bmp,image/*">
+          <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text)">
+            <input type="checkbox" id="cmpIncludeBlip" checked> Include Mode 3 (BLIP Real-Photo Demo)
+          </label>
+          <button class="btn" id="cmpRunBtn">Run Side-by-Side Comparison</button>
+        </div>
+        <div class="progress-wrap" id="cmpProgress">
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <div class="progress-msg">Running all selected models on the same image...</div>
+        </div>
+      </div>
+
+      <div id="cmpResult" style="display:none">
+        <div class="grid g3 mb16" id="cmpCards"></div>
+        <div class="card">
+          <h3>Semantic Overlap Summary</h3>
+          <div id="cmpOverlap" class="kpi-sub"></div>
+        </div>
+      </div>
+
+      <div class="card mt16">
+        <div class="card-header"><h2>Held-Out Test Qualitative Comparison (Controlled Ablation)</h2></div>
+        <img src="/plots/qualitative_comparison.png" class="plot-img" alt="Qualitative grid">
+      </div>
+    </section>
+
+    <!-- 5. TRAINING MONITOR -->
+    <section id="page-training" class="page">
+      <div class="grid g4 mb16" id="trainKpis"></div>
+      <div class="grid g2 mb16">
+        <div class="card">
+          <div class="card-header"><h2>Training Loss (Stage 1 CE → Stage 2 SCST)</h2></div>
+          <div class="chart-box"><canvas id="lossChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Validation Loss (Teacher-Forced CE)</h2></div>
+          <div class="chart-box"><canvas id="valLossChart"></canvas></div>
+        </div>
+      </div>
+      <div class="grid g2 mb16">
+        <div class="card">
+          <div class="card-header"><h2>Validation CIDEr-D Trajectory</h2></div>
+          <div class="chart-box"><canvas id="ciderCurveChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Validation BLEU@4 Trajectory</h2></div>
+          <div class="chart-box"><canvas id="bleuCurveChart"></canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Reproducible Training Commands (70% / 15% / 15% Split)</h2><span class="pill amber">CLI &amp; Colab GPU</span></div>
+        <div class="cap-card" style="font-family:monospace;font-size:12px;border-left-color:var(--blue)">
+          <div># Prepare MS COCO 5,000 images with reproducible 70/15/15 split (3,500 / 750 / 750)</div>
+          <div>.venv\Scripts\python.exe -m src.data.prepare_coco_karpathy --karpathy-json data/coco/dataset_coco.json --images-dir data/coco/images --vinvl-tsv data/coco/vinvl_features/features.tsv --output-dir data/coco/dinov2_large_features --out-annotations data/coco/annotations_5k_70_15_15.json --limit 5000 --split-mode 70_15_15 --seed 42</div>
+          <div style="margin-top:8px"># Train all 3 models fairly (VinVL Base vs Concat V+D vs Proposed AFFM+Cross-Attn)</div>
+          <div>.venv\Scripts\python.exe -u scripts/train_and_compare.py --config configs/default.yaml</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EVALUATION ANALYTICS -->
+    <section id="page-evaluation" class="page">
+      <div class="card mb16">
+        <div class="card-header">
+          <h2>Measured Ablation Results (3-Way Fair Comparison)</h2>
+          <span class="pill green" id="evalScopeBadge">Measured Output</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Metric</th><th>VinVL Baseline</th><th>Existing VinVL + DINOv2 (Concat)</th><th>Proposed Model (AFFM + Cross-Attn)</th><th>Improvement vs Concat</th><th>Relative %</th></tr></thead>
+            <tbody id="evalTableBody"></tbody>
+          </table>
+        </div>
+        <div class="banner mt16" id="evalBackendNote"></div>
+      </div>
+
+      <div class="grid g2 mb16">
+        <div class="card">
+          <div class="card-header"><h2>Metric Comparison Bar Chart</h2></div>
+          <div class="chart-box"><canvas id="evalBarChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Research Targets (NOT Achieved COCO Results)</h2><span class="pill amber">Targets Only</span></div>
+          <table>
+            <thead><tr><th>Metric</th><th>Base Paper (OSCAR+ Base)</th><th>Our Target Range</th><th>Status</th></tr></thead>
+            <tbody id="targetTableBody"></tbody>
+          </table>
+          <div class="banner info mt16">
+            These targets apply strictly to <strong>full MS COCO Karpathy 5k GPU evaluation</strong> (official VinVL features + DINOv2-Large + AFFM/CRM + multi-sample SCST <code>k=5</code> + optional pretrained decoder &amp; 3-seed ensemble).
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>Published Base Paper Reference (VinVL, CVPR 2021 — Tables 7 &amp; 8)</h2></div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Model (CVPR 2021 PDF)</th><th>Split</th><th>BLEU@4</th><th>METEOR</th><th>CIDEr</th><th>SPICE</th></tr></thead>
+            <tbody>
+              <tr><td>OSCAR+_B w/ VinVL (CE)</td><td>COCO Karpathy 5k</td><td>38.2</td><td>30.3</td><td>129.3</td><td>23.6</td></tr>
+              <tr><td>OSCAR+_L w/ VinVL (CE)</td><td>COCO Karpathy 5k</td><td>38.5</td><td>30.4</td><td>130.8</td><td>23.4</td></tr>
+              <tr><td>OSCAR+_B w/ VinVL (CIDEr SCST)</td><td>COCO Karpathy 5k</td><td>40.9</td><td>30.9</td><td>140.4</td><td>25.1</td></tr>
+              <tr><td style="color:var(--violet);font-weight:700">OSCAR+_L w/ VinVL (CIDEr SCST)</td><td>COCO Karpathy 5k</td><td>41.0</td><td>31.1</td><td><strong>140.9</strong></td><td>25.2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EXPERIMENT HISTORY -->
+    <section id="page-history" class="page">
+      <div class="card mb16">
+        <div class="card-header"><h2>Experiment History Registry</h2><span class="pill" id="expCountBadge">0 runs</span></div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>ID</th><th>Model Version</th><th>Dataset</th><th>Epochs (CE/SCST)</th><th>B@4</th><th>CIDEr</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="expTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" id="expDetailCard" style="display:none">
+        <div class="card-header"><h2 id="expDetailTitle">Experiment Details</h2></div>
+        <pre id="expDetailJson" style="background:var(--card-2);padding:14px;border-radius:10px;overflow-x:auto;font-size:12px;border:1px solid var(--line);margin:0"></pre>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

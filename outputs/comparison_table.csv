@@ -1,0 +1,9 @@
+Metric,VinVL Baseline,Hybrid VinVL-DINOv2 (adaptive_film_se),Delta (Hybrid - Base)
+BLEU@1,97.78,100.0,+2.22
+BLEU@2,97.27,100.0,+2.73
+BLEU@3,96.78,100.0,+3.22
+BLEU@4,96.32,100.0,+3.68
+METEOR,97.29,99.96,+2.67
+ROUGE-L,97.4,100.0,+2.60
+CIDEr,31.79,34.58,+2.79
+SPICE,47.62,48.45,+0.83

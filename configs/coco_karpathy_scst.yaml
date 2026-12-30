@@ -1,0 +1,71 @@
+# Full MS COCO Karpathy Split Training Config (GPU: T4 / L4 / A100)
+# Designed to surpass VinVL (Zhang et al., CVPR 2021) Table 7:
+#   OSCAR+_B w/ VinVL -> B@4: 40.9 | M: 30.9 | C: 140.4 | S: 25.1
+#   OSCAR+_L w/ VinVL -> B@4: 41.0 | M: 31.1 | C: 140.9 | S: 25.2
+seed: 42
+device: cuda
+
+data:
+  mode: coco_karpathy
+  root_dir: data/coco
+  annotations_file: data/coco/dataset_coco.json
+  vinvl_tsv_dir: data/coco/vinvl_features
+  dinov2_features_dir: data/coco/dinov2_large_features
+  max_regions: 50          # Exact VinVL paper setting (Section 3.3)
+  max_patches: 256         # DINOv2-Large 16x16 spatial tokens (at 224x224) or 1024 (at 448x448)
+  max_caption_len: 35      # Exact VinVL paper setting (Section 3.3)
+  max_tags: 20
+  min_word_freq: 5
+  batch_size: 64
+  num_workers: 4
+
+features:
+  region_dim: 2048         # Official VinVL X152-C4 region feature dim
+  box_dim: 6               # [x1/W, y1/H, x2/W, y2/H, w/W, h/H]
+  dinov2_dim: 1024         # facebook/dinov2-large (or 1536 for dinov2-giant)
+  dinov2_model_name: facebook/dinov2-large
+  use_multi_layer_dinov2: true
+  dinov2_layers: [-4, -3, -2, -1]
+  object_extractor: vinvl_tsv
+
+model:
+  d_model: 768             # Matches OSCAR+_B hidden size (use 1024 to match OSCAR+_L)
+  nhead: 12
+  num_decoder_layers: 6
+  dim_feedforward: 3072
+  dropout: 0.1
+  fusion_type: adaptive_film_se
+  cross_attn_layers: 3
+  bidirectional_cross_attn: true
+  use_semantic_tags: true
+  use_global_cls: true
+  use_patch_tokens: true
+  layer_scale_init: 0.1
+  decoder_backbone: pretrained_or_scratch  # Optional: initialize with gpt2 / oscar+ weights on GPU
+
+training:
+  # Stage 1: Cross-Entropy pre-finetuning
+  ce_epochs: 30
+  ce_lr: 0.00003
+  weight_decay: 0.01
+  label_smoothing: 0.1
+  warmup_ratio: 0.06
+  grad_clip: 1.0
+  align_loss_weight: 0.2
+  amp_bf16: true
+
+  # Stage 2: SCST CIDEr-D optimization (critical for beating 140.9 CIDEr)
+  enable_scst: true
+  scst_epochs: 20
+  scst_lr: 0.000005
+  scst_sample_k: 5         # 5-beam / multi-sample SCST baseline (self-critical mean reward)
+
+  beam_size: 5
+  length_penalty: 0.7
+  repetition_penalty: 1.1
+  max_gen_len: 30
+
+output:
+  dir: outputs_coco_karpathy
+  save_checkpoints: true
+  save_plots: true
