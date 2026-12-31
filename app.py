@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import base64
 import gc
+import importlib.util
 import io
 import json
 import logging
@@ -87,15 +88,13 @@ _REGISTRY = ExperimentRegistry(EXPERIMENTS_PATH, report_path=REPORT_PATH)
 
 
 def _real_mode_status() -> tuple[bool, str]:
-    """Determines whether Mode 3 (Faster R-CNN + DINOv2 + BLIP) can safely run here."""
+    """Fast non-blocking check whether Mode 3 (Faster R-CNN + DINOv2 + BLIP) can safely run."""
     if os.environ.get("RENDER") and os.environ.get("ENABLE_REAL_MODE") != "1":
         return (
             False,
             "Mode 3 (Faster R-CNN + DINOv2 + BLIP) requires >=2–4 GB RAM and is disabled on Render Free Tier (512 MB) to prevent 502 OOM crashes. Use Mode 1 (Hybrid) or Mode 2 (Baseline), or upgrade Render instance and set ENABLE_REAL_MODE=1.",
         )
-    try:
-        import transformers  # noqa: F401
-    except ImportError:
+    if importlib.util.find_spec("transformers") is None:
         return (
             False,
             "Mode 3 requires the 'transformers' package (install requirements-gpu.txt) and >=2 GB RAM. Use Mode 1 (Hybrid) or Mode 2 (Baseline) on lightweight deployments.",
@@ -173,7 +172,12 @@ def _validate_upload(file_storage) -> Image.Image:
     if ext not in ALLOWED_EXTS:
         raise ValueError(f"Unsupported format '{ext}'. Allowed: {', '.join(sorted(ALLOWED_EXTS))}.")
     try:
-        return Image.open(file_storage.stream).convert("RGB")
+        img = Image.open(file_storage.stream).convert("RGB")
+        # Downscale giant smartphone photos early for fast CPU inference & low RAM
+        max_side = 640
+        if max(img.size) > max_side:
+            img.thumbnail((max_side, max_side), Image.BILINEAR)
+        return img
     except Exception as exc:
         raise ValueError(f"Invalid or corrupted image file: {exc}") from exc
 

@@ -21,7 +21,13 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
-    document.getElementById(`page-${page}`).classList.add('active');
+    const target = document.getElementById(`page-${page}`);
+    if (target) target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Resize Chart.js canvases cleanly after tab becomes visible
+    setTimeout(() => {
+      Object.values(STATE.charts).forEach(ch => { try { ch.resize(); } catch (_) {} });
+    }, 60);
   });
 });
 
@@ -283,9 +289,11 @@ function renderExperiments(exps) {
   tb.querySelectorAll('button[data-exp]').forEach(btn => {
     btn.addEventListener('click', () => {
       const found = exps.find(x => x.experiment_id === btn.dataset.exp);
-      document.getElementById('expDetailCard').style.display = 'block';
+      const card = document.getElementById('expDetailCard');
+      card.style.display = 'block';
       document.getElementById('expDetailTitle').textContent = `Experiment ${found.experiment_id} — ${found.model_version}`;
       document.getElementById('expDetailJson').textContent = JSON.stringify(found, null, 2);
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 }
@@ -372,6 +380,16 @@ function showCaptionResult(data) {
       ? Object.entries(ds).map(([k, v]) => `<div class="kv"><div class="kv-k">DINOv2 ${k}</div><div class="kv-v">${v}</div></div>`).join('')
       : `<div class="kv"><div class="kv-k">Object Gate α</div><div class="kv-v">${data.alpha_obj_pct}%</div></div><div class="kv"><div class="kv-k">Global Gate 1−α</div><div class="kv-v">${data.alpha_global_pct}%</div></div>`;
   }
+  // Update live per-region gate chart if backend returned region alphas
+  if (Array.isArray(data.alpha_per_region) && data.alpha_per_region.length) {
+    renderFusionGateChart({
+      fusion_diagnostics: {
+        mean_alpha_obj: (data.alpha_obj_pct || 50) / 100,
+        mean_alpha_global: (data.alpha_global_pct || 50) / 100,
+        sample_region_alphas: data.alpha_per_region,
+      },
+    });
+  }
   document.getElementById('capDetectorNote').textContent = data.detector_note || 'Real model tensor output.';
 }
 
@@ -422,7 +440,12 @@ async function runSamplePrediction(imgId) {
 document.getElementById('copyCapBtn').addEventListener('click', () => {
   if (!STATE.lastResult) return;
   const txt = STATE.lastResult.mode === 'baseline' ? STATE.lastResult.baseline_caption : STATE.lastResult.hybrid_caption;
-  navigator.clipboard.writeText(txt);
+  navigator.clipboard.writeText(txt).then(() => {
+    const b = document.getElementById('copyCapBtn');
+    const old = b.textContent;
+    b.textContent = 'Copied!';
+    setTimeout(() => { b.textContent = old; }, 1400);
+  });
 });
 document.getElementById('downloadCapBtn').addEventListener('click', () => {
   if (!STATE.lastResult) return;
@@ -446,10 +469,12 @@ document.getElementById('cmpRunBtn').addEventListener('click', async () => {
   fd.append('include_blip', document.getElementById('cmpIncludeBlip').checked ? '1' : '0');
   try {
     const r = await fetch('/api/compare', { method: 'POST', body: fd });
-    const data = await r.json();
+    const rawText = await r.text();
+    let data;
+    try { data = JSON.parse(rawText); } catch (_) { throw new Error(`HTTP ${r.status} (non-JSON response)`); }
     document.getElementById('cmpProgress').style.display = 'none';
     document.getElementById('cmpRunBtn').disabled = false;
-    if (data.error) { alert(data.error); return; }
+    if (!r.ok || data.error) { alert(data.error || `Comparison failed (HTTP ${r.status})`); return; }
     document.getElementById('cmpResult').style.display = 'block';
     const cards = [
       { title: 'Mode 2 · VinVL Baseline (Custom Local)', cls: '', cap: data.vinvl_baseline.caption, meta: `${data.vinvl_baseline.latency_sec}s · Object-only` },
@@ -461,9 +486,14 @@ document.getElementById('cmpRunBtn').addEventListener('click', async () => {
     document.getElementById('cmpCards').innerHTML = cards.map(c => `
       <div class="card"><div class="kpi-label">${c.title}</div><div class="cap-card ${c.cls}"><div class="cap-text">${c.cap}</div></div><div class="kpi-sub mt16">${c.meta}</div></div>
     `).join('');
-    document.getElementById('cmpOverlap').textContent =
-      `Word overlap (Baseline vs Hybrid): ${(data.semantic_overlap.baseline_vs_hybrid_jaccard * 100).toFixed(1)}% Jaccard` +
-      (data.detected_objects ? ` · Detected objects: ${data.detected_objects.map(o => `${o.label} (${Math.round(o.score * 100)}%)`).join(', ')}` : '');
+    let overlapTxt = `Word overlap (Baseline vs Hybrid): ${(data.semantic_overlap.baseline_vs_hybrid_jaccard * 100).toFixed(1)}% Jaccard`;
+    if (data.detected_objects && data.detected_objects.length) {
+      overlapTxt += ` · Detected objects: ${data.detected_objects.map(o => `${o.label} (${Math.round(o.score * 100)}%)`).join(', ')}`;
+    }
+    if (data.blip_demo_note) {
+      overlapTxt += ` · Note: ${data.blip_demo_note}`;
+    }
+    document.getElementById('cmpOverlap').textContent = overlapTxt;
   } catch (e) {
     document.getElementById('cmpProgress').style.display = 'none';
     document.getElementById('cmpRunBtn').disabled = false;
