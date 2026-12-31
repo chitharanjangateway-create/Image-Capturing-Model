@@ -16,6 +16,7 @@ so it is never conflated with the custom MS COCO Karpathy training ablation chec
 """
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -171,18 +172,36 @@ class RealPhotoHybridEngine:
         #    (Avoids downloading/loading a 4th heavy model like CLIP on low-RAM/low-disk machines.)
         self._loaded = True
 
+    @staticmethod
+    def _box_iou(a: List[float], b: List[float]) -> float:
+        ax1, ay1, ax2, ay2 = a
+        bx1, by1, bx2, by2 = b
+        ix1, iy1 = max(ax1, bx1), max(ay1, by1)
+        ix2, iy2 = min(ax2, bx2), min(ay2, by2)
+        inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
+        area_a = max(1.0, (ax2 - ax1) * (ay2 - ay1))
+        area_b = max(1.0, (bx2 - bx1) * (by2 - by1))
+        return inter / max(1.0, area_a + area_b - inter)
+
     @torch.inference_mode()
     def _refine_labels_with_blip(
         self,
         image: Image.Image,
         objects: List[Dict[str, object]],
-        max_refine: int = 4,
+        max_refine: int = 8,
     ) -> List[Dict[str, object]]:
-        """Fast zero-extra-RAM open-vocab refinement using the already-loaded BLIP VLM.
+        """General zero-extra-RAM open-vocab refinement using the already-loaded BLIP VLM.
 
-        Only queries up to `max_refine` uncertain boxes (<0.85 conf) with fast greedy
-        decoding (`num_beams=1`) so CPU latency stays low while still fixing COCO-80
-        blind spots like 'hair drier' -> 'table lamp' and 'scissors' -> 'eyeglasses'.
+        Fixes COCO-80 blind spots (e.g., 'desk lamp' mislabeled as 'hair drier',
+        'eyeglasses' mislabeled as 'scissors', 'telephone' mislabeled as 'cell phone')
+        with zero hardcoded label-swap hacks:
+          1. Skips background surfaces (e.g. 'dining table', 'bed', 'couch') & boxes >40% of image.
+          2. Processes lowest-confidence uncertain boxes (<0.85) FIRST so weak COCO guesses
+             are never skipped behind budget limits.
+          3. Uses tight 5% crop padding so neighboring objects don't contaminate the crop.
+          4. Uses regex word boundaries (no substring glitches like 'an' inside 'can').
+          5. Rejects re-labeling to a neighbor label that already exists at high confidence
+             inside an overlapping box (prevents telephone -> clock next to clock 99%).
         """
         if self._blip is None or self._blip_proc is None or not objects:
             return objects
@@ -191,55 +210,80 @@ class RealPhotoHybridEngine:
         W, H = rgb.size
         img_area = float(max(1, W * H))
 
+        bg_classes = {"dining table", "table", "desk", "bed", "couch", "sofa", "floor", "wall"}
         vocab_sorted = sorted(
-            set([c.strip().lower() for c in OPEN_VOCAB_OBJECTS] + ["pair of glasses", "glasses", "telephone", "corded phone", "desk lamp", "table lamp"]),
+            {
+                c.strip().lower()
+                for c in OPEN_VOCAB_OBJECTS
+                if len(c.strip()) >= 3
+            }
+            | {"pair of glasses", "eyeglasses", "glasses", "table lamp", "desk lamp", "corded phone", "landline phone", "telephone"},
             key=len,
             reverse=True,
         )
+        # Compile regex patterns once for exact word-boundary matching
+        vocab_patterns = [(c, re.compile(rf"\b{re.escape(c)}\b")) for c in vocab_sorted if c not in bg_classes]
 
-        # Prioritize moderately confident non-background objects first
+        # Collect high-confidence anchor boxes for duplicate-neighbor guard
+        high_conf_boxes: List[Tuple[str, List[float]]] = [
+            (str(o["label"]).lower(), [float(v) for v in o["box"]])  # type: ignore[misc]
+            for o in objects
+            if float(o["score"]) >= 0.85
+        ]
+
+        # Process LOWEST-confidence uncertain objects FIRST so weak COCO guesses get refined
+        order = sorted(range(len(objects)), key=lambda i: float(objects[i]["score"]))
         refined_calls = 0
-        for obj in objects:
+        for idx in order:
+            obj = objects[idx]
             score = float(obj["score"])
             orig_lbl = str(obj["label"]).lower()
-            x1, y1, x2, y2 = [float(v) for v in obj["box"]]  # type: ignore[misc]
+            box_f = [float(v) for v in obj["box"]]  # type: ignore[misc]
+            x1, y1, x2, y2 = box_f
             bw, bh = max(1.0, x2 - x1), max(1.0, y2 - y1)
             area_frac = (bw * bh) / img_area
 
-            if score >= 0.85 or area_frac > 0.65 or refined_calls >= max_refine:
-                obj["refined_by"] = "FasterRCNN-COCO"
+            if score >= 0.85 or orig_lbl in bg_classes or area_frac > 0.40 or refined_calls >= max_refine:
+                obj.setdefault("refined_by", "FasterRCNN-COCO")
                 continue
 
-            pad_x, pad_y = bw * 0.12, bh * 0.12
+            # Tight 5% padding prevents neighboring objects (e.g. clock next to phone) leaking in
+            pad_x, pad_y = bw * 0.05, bh * 0.05
             cx1 = int(max(0, x1 - pad_x))
             cy1 = int(max(0, y1 - pad_y))
             cx2 = int(min(W, x2 + pad_x))
             cy2 = int(min(H, y2 + pad_y))
-            if cx2 - cx1 < 16 or cy2 - cy1 < 16:
+            if cx2 - cx1 < 18 or cy2 - cy1 < 18:
                 obj["refined_by"] = "FasterRCNN-COCO"
                 continue
 
             refined_calls += 1
             crop = rgb.crop((cx1, cy1, cx2, cy2))
             inp = self._blip_proc(crop, text="a close up of a", return_tensors="pt").to(self.device)
-            # Greedy (num_beams=1) is ~3-4x faster on CPU while still accurate on single objects
-            out = self._blip.generate(**inp, max_new_tokens=7, num_beams=1)
+            # num_beams=2 stays fast on CPU while being much cleaner than greedy on tricky objects
+            out = self._blip.generate(**inp, max_new_tokens=7, num_beams=2)
             desc = self._blip_proc.decode(out[0], skip_special_tokens=True).lower()
             desc = desc.replace("a close up of a", "").strip()
 
             matched = None
-            for cand in vocab_sorted:
-                if cand in ("table", "desk", "dining table", "wall", "room"):
-                    continue
-                if f" {cand} " in f" {desc} ":
+            for cand, pat in vocab_patterns:
+                if pat.search(desc):
                     matched = cand
                     break
 
             if matched:
-                if matched == "pair of glasses":
+                if matched in ("pair of glasses", "glasses"):
                     matched = "eyeglasses"
+                elif matched in ("corded phone", "landline phone"):
+                    matched = "telephone"
                 orig_norm = "hair dryer" if orig_lbl == "hair drier" else orig_lbl
-                if matched != orig_norm and matched != orig_lbl:
+
+                # Reject if matching a high-confidence overlapping neighbor object
+                neighbor_collision = any(
+                    matched == hc_lbl and self._box_iou(box_f, hc_box) > 0.05
+                    for hc_lbl, hc_box in high_conf_boxes
+                )
+                if not neighbor_collision and matched != orig_norm and matched != orig_lbl:
                     obj["coco_label"] = orig_lbl
                     obj["label"] = matched
                     obj["blip_crop_desc"] = desc
@@ -347,11 +391,18 @@ class RealPhotoHybridEngine:
         base_panel = rgb.resize((panel_w, panel_h), Image.BILINEAR)
         arr = np.asarray(base_panel, dtype=np.float32)
 
-        # Panel 1: Detection boxes + smart non-overlapping labels
+        # Panel 1: Detection boxes + collision-free label placement
         p1 = base_panel.copy()
         d1 = ImageDraw.Draw(p1)
-        placed: List[Tuple[float, float]] = []
-        for obj in objects[:9]:
+        placed_rects: List[Tuple[float, float, float, float]] = []
+
+        def _overlaps_any(r: Tuple[float, float, float, float]) -> bool:
+            rx1, ry1, rx2, ry2 = r
+            return any(not (rx2 <= px1 or rx1 >= px2 or ry2 <= py1 or ry1 >= py2) for px1, py1, px2, py2 in placed_rects)
+
+        # Draw background boxes first so refined foreground labels sit cleanly on top
+        draw_objs = sorted(objects[:10], key=lambda o: ((o["box"][2] - o["box"][0]) * (o["box"][3] - o["box"][1])), reverse=True)
+        for obj in draw_objs:
             x1, y1, x2, y2 = [float(v) for v in obj["box"]]  # type: ignore[misc]
             bx1, by1, bx2, by2 = x1 * sx, y1 * sy, x2 * sx, y2 * sy
             is_ref = obj.get("refined_by") == "BLIP-open-vocab"
@@ -360,15 +411,23 @@ class RealPhotoHybridEngine:
             d1.rectangle([bx1, by1, bx2, by2], outline=edge_rgb, width=2)
 
             lbl = f"{obj['label']} {int(float(obj['score']) * 100)}%"
-            tw = len(lbl) * 6 + 6
+            tw = len(lbl) * 6 + 8
+            th = 14
             lx = min(max(2.0, bx1), max(2.0, panel_w - tw - 2.0))
-            ly = max(2.0, by1 - 15.0)
-            for px, py in placed:
-                if abs(lx - px) < tw * 0.8 and abs(ly - py) < 15.0:
-                    ly = min(float(panel_h - 15), ly + 15.0)
-            placed.append((lx, ly))
-            d1.rectangle([lx, ly, lx + tw, ly + 13], fill=bg_rgb)
-            d1.text((lx + 3, ly + 1), lbl, fill=(15, 23, 42))
+            ly = max(2.0, by1 - th - 1.0)
+            # Nudge up/down cleanly until no overlap with any placed label pill
+            for step in range(8):
+                cand_r = (lx, ly, lx + tw, ly + th)
+                if not _overlaps_any(cand_r):
+                    break
+                alt_y = by1 + 2.0 + step * (th + 2.0)
+                if alt_y + th < panel_h - 2:
+                    ly = alt_y
+                else:
+                    ly = max(2.0, ly - th - 2.0)
+            placed_rects.append((lx, ly, lx + tw, ly + th))
+            d1.rectangle([lx, ly, lx + tw, ly + th], fill=bg_rgb)
+            d1.text((lx + 4, ly + 2), lbl, fill=(15, 23, 42))
 
         # Panel 2 & 3: Meta DINOv2 saliency heatmap & overlay
         if saliency_grid is not None:
@@ -433,7 +492,7 @@ class RealPhotoHybridEngine:
 
         # 1. Real object detection + fast zero-extra-RAM BLIP open-vocabulary label refinement
         objects = self._detect_objects(rgb, score_thresh=0.45, max_boxes=10)
-        objects = self._refine_labels_with_blip(rgb, objects, max_refine=4)
+        objects = self._refine_labels_with_blip(rgb, objects, max_refine=8)
 
         # 2. Real DINOv2 global + spatial patch saliency
         saliency_grid, glb_ratio, dino_stats = self._dinov2_saliency(rgb)
